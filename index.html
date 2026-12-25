@@ -205,7 +205,7 @@ const Q=[
 
 const CENAS=[
 ()=>{add('<button class="env" id="env" aria-label="Romper o lacre">💌</button><h1 class="centro">Julinha, chegou uma coisa pra você</h1><p class="centro">Não é boleto, não é cobrança e não é chamado de TI.</p><p class="nota centro" id="t">Toca 3 vezes na carta pra romper o lacre</p>');
-let n=0;$('#env').onclick=()=>{treme();n++;if(n===1)$('#t').textContent='Mais forte, moça que passou no psicotécnico';if(n===2)$('#t').textContent='Quase…';if(n===3){$('#env').textContent='💝';chuva(['💌','✨'],24);$('#t').textContent='Abriu!';depois(900,()=>ir(1))}}},
+let n=0,abriuOuvido=false;$('#env').onclick=()=>{treme();n++;if(!abriuOuvido){abriuOuvido=true;treno();fala('Ho, ho, ho! A rena já passou. Se sentiu uma luz forte, não se assuste: é só a careca dele refletindo o trenó. Agora sim, vamos abrir isso.');$('#t').textContent='O Noel chegou. Agora rompe o lacre, sem dó.';return}if(n===1)$('#t').textContent='Mais forte, moça que passou no psicotécnico';if(n===2)$('#t').textContent='Quase…';if(n===3){$('#env').textContent='💝';chuva(['💌','✨'],24);$('#t').textContent='Abriu!';depois(900,()=>ir(1))}}},
 
 ()=>{add(data('30 de outubro · 20:14')+'<h2>Toda grande história começa bonito.</h2><p>A nossa começou com um golpe.</p><div class="chat"></div>');
 conversa([['eu','Voce pode me dar 30 mil de crédito na marisol?'],['ela','Número errado….']],()=>{add(bicho('beagle')+'<p class="centro">Eu, rejeitado em 40 segundos.</p>');prox('Mas eu insisti')})},
@@ -236,9 +236,7 @@ depois(1700,()=>{treme();$('#r').innerHTML=bicho('grito')+'<p><b>“TÁ QUERENDO
 depois(4000,()=>{$('#r').innerHTML=bicho('susto')+'<p>Você, que estava na rua. Muito longe da calçada.</p>'});
 depois(6300,()=>{chuva(['🎉','🚗','🌷']);$('#r').innerHTML=foto('flores','10/12')+'<div class="emoji pop">🌷</div><p><b>PASSOU!</b> Eu nunca duvidei. Já o policial…</p>';prox()})}},
 
-()=>{add(data('26 de novembro')+'<h2>A vaquinha do meu aniversário</h2><p>Pedi um presente humilde. O que você acha que eu ganhei?</p><button class="op">Um Civic</button><button class="op">Um avião de isopor</button><div id="r" class="centro"></div>');
-const bs=[...c.querySelectorAll('.op')];bs[0].onclick=()=>{treme();bs[0].textContent='Um Civic ❌ (sonhou)';fala('Civic? Nem o meu trenó é completo desse jeito.')};
-bs[1].onclick=()=>{bs.forEach(b=>b.remove());$('#r').innerHTML='<div class="aviao">✈️</div><p><b>“Vai ganhar um avião de isopor”</b></p><p>Obrigado. O sonho de ser piloto começou.</p>';fala('Ele quer ser piloto, ela já deu a frota. Isso é apoio.');prox()}},
+ 
 
 ()=>{add(data('24 de dezembro · hoje')+'<h2>Status atual da Julinha</h2><div class="emoji" id="bat">🔋</div><p class="centro">“Minha bateria social já acabou”</p><button class="sec" id="a">⏰ Acordar a Julinha</button><div id="r" class="centro"></div>');
 let n=0;const bat=['🔋','🪫','😴'],resp=['“Só mais 5 minutinhos”','“Não pretendo acordar tão cedo”'],bt=['⏰ Acordar de novo','📢 Acordar BEM alto'];
@@ -265,7 +263,7 @@ $('#s').onclick=()=>ir(at+1);fujao($('#n'),['Número errado…','Tem certeza?','
 ];
 
 const NOEL=[
-'Ho, ho, ho. Menos pra quem não abre a carta. Vai, Julinha, eu tenho um bilhão de casas pra visitar.',
+'Ho, ho, ho! Atenção, Julinha: ajeita a postura, segura o riso e prepara o coração. O trenó está chegando… e aparentemente o rapaz aqui já tem iluminação própria. Não é aurora boreal, é a careca dele. Vamos começar.',
 'Trinta de outubro. O rapaz pede trinta mil de crédito e acha que isso é flerte. Eu já vi de tudo, mas essa foi nova.',
 'Três de novembro. Ele jura que foi discreto. Ele está na minha lista dos iludidos.',
 'Primeiro encontro. Ele levou vinho, levou coragem, e esqueceu o endereço.',
@@ -273,7 +271,7 @@ const NOEL=[
 'Atenção, menores de idade e renas: agora vai ter um gloss.',
 'Eu dou presentes. Ela deixa gorilas embaixo do mouse. Cada um com seu talento.',
 'A prova de carro. Saí do trenó e me escondi na calçada. Me arrependi.',
-'Um Civic. Ele pediu um Civic. Pra um Papai Noel assalariado.',
+'E no fim veio uma camisa bonita e um boné. O boné tinha uma missão de utilidade pública: controlar o brilho da careca desse rapaz. Ho, ho, ho… refletiu até no meu trenó.',
 'Véspera de Natal. A moça está mais cansada do que eu, e eu trabalho hoje.',
 'Hora da prova. Sem cola. Eu estou vendo.',
 'Resultado saindo. Nota vermelha vai pra lista dos malcriados.',
@@ -283,14 +281,16 @@ const NOEL=[
 'Feliz Natal, Julinha. Cuida desse rapaz. Ele dá trabalho, mas vem com nota fiscal de carinho.'
 ];
 let som=true,ac,tk;
-function fala(t){const b=$('#noel');clearInterval(tk);b.hidden=!t;if(!t)return;const p=b.querySelector('p');p.textContent='';let i=0;tk=setInterval(()=>{p.textContent=t.slice(0,++i);if(i>=t.length)clearInterval(tk)},28);
-if(som&&'speechSynthesis' in window){speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t);u.lang='pt-BR';const v=speechSynthesis.getVoices().filter(x=>/^pt/i.test(x.lang));u.voice=v.find(x=>/daniel|male|masc|felipe|ant[oô]nio/i.test(x.name))||v.find(x=>/BR/i.test(x.lang))||v[0]||null;u.pitch=.6;u.rate=1;speechSynthesis.speak(u)}}
+function fala(t){const b=$('#noel');clearInterval(tk);b.hidden=!t;if(!t)return;const p=b.querySelector('p');p.textContent='';let i=0;tk=setInterval(()=>{p.textContent=t.slice(0,++i);if(i>=t.length)clearInterval(tk)},24);
+// A voz do navegador não é um ator gravado: usamos pausas e frases curtas para dar ritmo de narrador.
+if(som&&'speechSynthesis' in window){speechSynthesis.cancel();const vozes= speechSynthesis.getVoices().filter(x=>/^pt/i.test(x.lang));const voz=vozes.find(x=>/pt[-_]BR/i.test(x.lang))||vozes[0]||null;
+const partes=t.match(/[^.!?…]+[.!?…]*/g)||[t];let atraso=0;partes.forEach((parte,idx)=>{const frase=parte.trim();if(!frase)return;const u=new SpeechSynthesisUtterance(frase);u.lang='pt-BR';u.voice=voz;u.pitch=idx===0&&/ho, ho, ho/i.test(frase)?0.72:0.82;u.rate=idx===0&&/ho, ho, ho/i.test(frase)?0.82:0.91;setTimeout(()=>{if(som)speechSynthesis.speak(u)},atraso);atraso+=Math.max(650,frase.length*62)+(/[,;:]/.test(frase)?280:450)})}}
 function sino(){if(!som)return;try{ac=ac||new(window.AudioContext||window.webkitAudioContext)();[1568,2093,1760].forEach((f,i)=>{const o=ac.createOscillator(),g=ac.createGain(),t=ac.currentTime+i*.09;o.frequency.value=f;g.gain.setValueAtTime(.05,t);g.gain.exponentialRampToValueAtTime(.001,t+.3);o.connect(g).connect(ac.destination);o.start(t);o.stop(t+.3)})}catch(e){}}
-function treno(){sino();const d=document.createElement('div');d.className='treno';d.textContent='🎅🛷✨🦌🦌';document.body.appendChild(d);setTimeout(()=>d.remove(),1200)}
+function treno(){sino();const d=document.createElement('div');d.className='treno';d.textContent='🦌✨🦌 🛷🎅';d.style.fontSize='2.8rem';document.body.appendChild(d);setTimeout(()=>d.remove(),1450)}
 const foto=(n,l)=>`<figure class="polaroid fp"><img src="fotos/${n}.jpg" alt="${l}" onerror="this.parentNode.remove()"><figcaption>${l}</figcaption></figure>`;
 $('#mute').onclick=()=>{som=!som;$('#mute').textContent=som?'🔊':'🔇';if(!som&&'speechSynthesis' in window)speechSynthesis.cancel()};
 CENAS.forEach(()=>$('#bar').appendChild(document.createElement('i')));
-function ir(n){timers.forEach(clearTimeout);if('speechSynthesis' in window)speechSynthesis.cancel();if(n!==at)treno();timers=[];at=n;c.className='card';c.innerHTML='';CENAS[n]();fala(NOEL[n]||'');[...$('#bar').children].forEach((b,i)=>b.classList.toggle('on',i<=n));$('#volta').style.visibility=n?'visible':'hidden';scrollTo(0,0)}
+function ir(n){timers.forEach(clearTimeout);if('speechSynthesis' in window)speechSynthesis.cancel();if(n!==at)treno();timers=[];at=n;c.className='card';c.innerHTML='';CENAS[n]();if(n!==0)fala(NOEL[n]||'');[...$('#bar').children].forEach((b,i)=>b.classList.toggle('on',i<=n));$('#volta').style.visibility=n?'visible':'hidden';scrollTo(0,0)}
 $('#volta').onclick=()=>{if(c.querySelector('.op'))qi=0,pontos=0;ir(at-1)};
 setInterval(()=>{if(!document.hidden)cair('❄️')},900);
 ir(0);
