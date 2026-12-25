@@ -152,7 +152,7 @@ card.classList.add('final');const lines=['Teve muita piada até aqui.','Mas teve
 function(){
 add('<div class="center"><div class="emoji">🍷</div><div class="data">Proposta para o próximo capítulo</div><h2>Topa continuar me aguentando em 2027?</h2><p>Inclui mais rolês, mais conversas, mais risadas e novas histórias que provavelmente vão parar em outra retrospectiva.</p><div class="arena" id="arena"><button id="yes">SIM ♥</button><button id="no">NÃO</button></div><p id="nohint" class="note center">Escolha com responsabilidade. Estou observando.</p></div>');
 noCount=0;const no=$('#no'),zone=$('#arena'),hint=$('#nohint');const lines=['Número errado…','Tem certeza?','Olha o gorila 🦍','Tá, sim então'];function runAway(e){if(noCount>=4)return;e.preventDefault();e.stopPropagation();noCount++;no.textContent=lines[noCount-1];const spots=[[-72,34],[72,-28],[-45,-38],[0,0]];no.style.transform='translate('+spots[noCount-1][0]+'px,'+spots[noCount-1][1]+'px)';hint.textContent=lines[noCount-1];if(noCount===4){no.style.background='var(--gold)';no.disabled=true;later(()=>{no.disabled=false;no.style.transform='none';hint.textContent='Pronto. O botão também já aceitou o destino.'},650)}}
-no.addEventListener('pointerenter',e=>{if(e.pointerType==='mouse')runAway(e)});no.addEventListener('pointerdown',e=>{if(e.pointerType!=='mouse')runAway(e)});no.addEventListener('click',e=>{if(noCount<4){e.preventDefault();runAway(e)}else go(13)});
+no.addEventListener('pointerenter',e=>{if(e.pointerType==='mouse')runAway(e)});no.addEventListener('pointerdown',e=>{if(e.pointerType!=='mouse')runAway(e)});no.addEventListener('click',e=>{if(noCount>=4)go(13);else e.preventDefault()});
 $('#yes').onclick=()=>go(13);
 },
 function(){
