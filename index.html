@@ -237,6 +237,13 @@ depois(4000,()=>{$('#r').innerHTML=bicho('susto')+'<p>Você, que estava na rua. 
 depois(6300,()=>{chuva(['🎉','🚗','🌷']);$('#r').innerHTML=foto('flores','10/12')+'<div class="emoji pop">🌷</div><p><b>PASSOU!</b> Eu nunca duvidei. Já o policial…</p>';prox()})}},
 
  
+()=>{add(data('26 de novembro · presente de Natal')+'<h2>O presente oficial do Papai Noel</h2><p>Depois de tanta negociação, o que veio parar nas minhas mãos?</p><button class="op">Um Civic (ainda sonho)</button><button class="op">Uma camisa bonita e um boné</button><div id="r" class="centro"></div>');
+const bs=[...c.querySelectorAll('.op')];
+bs[0].onclick=()=>{treme();bs[0].textContent='Um Civic ❌ — acorda, piloto';fala('Civic? Calma, rapaz. Eu sou o Noel, não o banco central.');};
+bs[1].onclick=()=>{bs.forEach(b=>b.remove());$('#r').innerHTML='<div class="emoji pop">👕🧢</div><p><b>Uma camisa muito bonita e um boné.</b></p><p>O boné, além de estiloso, veio com uma função técnica: esconder a careca reluzente do presenteado.</p><div class="nota centro">Atenção, equipe de iluminação: reduzir o brilho refletido no trenó.</div>';fala('Uma camisa bonita e um boné. Presente elegante, útil… e com proteção solar para a careca mais reflexiva deste hemisfério. Ho, ho, ho!');prox('O Noel aprova o look')}},
+
+
+ 
 
 ()=>{add(data('24 de dezembro · hoje')+'<h2>Status atual da Julinha</h2><div class="emoji" id="bat">🔋</div><p class="centro">“Minha bateria social já acabou”</p><button class="sec" id="a">⏰ Acordar a Julinha</button><div id="r" class="centro"></div>');
 let n=0;const bat=['🔋','🪫','😴'],resp=['“Só mais 5 minutinhos”','“Não pretendo acordar tão cedo”'],bt=['⏰ Acordar de novo','📢 Acordar BEM alto'];
