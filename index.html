@@ -51,7 +51,7 @@ button:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
 .duo span{display:block;font-size:.78rem;color:#675d55;margin-top:5px}
 .reveal-line{display:none}.reveal-line.show{display:block;animation:arrive .4s both}
 .choice{display:block;width:100%;text-align:left;background:#fff;border:1px solid #00000012;margin:8px 0;color:var(--ink);border-radius:14px}
-.choice.correct{background:var(--green);color:#fff}.choice.wrong{background:var(--red);color:#fff}
+.choice.correct{background:var(--green);color:#fff}.choice.wrong{background:var(--red);color:#fff}\n.card.final{background:#101a2e;color:var(--card);min-height:390px;display:flex;flex-direction:column;justify-content:center}
 #quizfeedback{min-height:48px;font-size:.9rem;text-align:center;margin:10px 0}
 #arena{height:128px;position:relative;margin:8px 0 0}
 #yes,#no{position:absolute;top:18px}#yes{left:8%;background:var(--green);color:#fff}#no{left:58%;background:#e8e2d9;color:#514740;transition:transform .18s}
@@ -141,7 +141,7 @@ next('Última coisa, prometo');
 ()=>{
 say('Pronto. Eu já falei demais. Deixo o resto com vocês. Feliz Natal, Julinha.');
 card.classList.add('final');
-card.innerHTML='<div class="center"><div class="emoji">🎄✨</div><h1>Feliz Natal, Julinha!</h1><p>Que você consiga descansar de verdade, rir bastante, ter menos gente te estressando e um 2027 cheio de coisa boa.</p><p>Obrigada pelas conversas, pelas risadas e por entrar nas minhas ideias — inclusive nas que envolvem QR Codes duvidosos.</p><p>Quando chegar, avisa. Pode ser que eu já tenha dormido. 😴</p><p><b>Um beijo,<br>Maciel.</b></p></div><button class="primary" id="replay">Rever tudo</button>';
+card.innerHTML='<div class="center"><div class="emoji">🎄✨</div><h1>Feliz Natal, Julinha!</h1><p>Que você consiga descansar de verdade, rir bastante, ter menos gente te estressando e um 2027 cheio de coisa boa.</p><p>Obrigado pelas conversas, pelas risadas e por entrar nas minhas ideias — inclusive nas que envolvem QR Codes duvidosos.</p><p>Quando chegar, avisa. Pode ser que eu já tenha dormido. 😴</p><p><b>Um beijo,<br>Maciel.</b></p></div><button class="primary" id="replay">Rever tudo</button>';
 document.getElementById('replay').onclick=()=>{score=0;quizIndex=0;go(0);say('Ho, ho, ho… De novo? Tá bom. Mas dessa vez eu vou cobrar hora extra.')};
 burst();
 },
