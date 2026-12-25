@@ -287,15 +287,14 @@ const NOEL=[
 'Agora é hora do quiz. Sem consultar o histórico, sem pedir ajuda ao departamento jurídico e, principalmente, sem deixar o Maciel responder. Ele já errou o prédio.',
 'Se acertar tudo, ganha o título de testemunha oficial. Se errar, o Noel arquiva como falta de atenção.',
 'O resultado está aí. Não vou dizer que foi fácil. Eu vi o rapaz tentando configurar uma impressora uma vez.',
-'E aqui estão as provas. Algumas fotos, algumas lembranças e um monte de situações que parecem pequenas até a gente perceber que são justamente elas que ficam.',
-'Maciel, eu vou falar uma coisa: você teve a brilhante ideia de transformar um QR code em provocação, mas pelo menos teve bom gosto na hora de escolher a companhia.',
+'E aqui estão as provas. Algumas fotos, algumas lembranças e um monte de situações que parecem pequenas até a gente perceber que são justamente elas que ficam. Maciel, você transformou um QR code em provocação, mas pelo menos teve bom gosto na hora de escolher a companhia.',
 'Julinha, se esse rapaz continuar te enchendo o saco em 2027, saiba que o Noel tem uma lista. E o nome dele está escrito com letras bem grandes.',
 'Feliz Natal, Julinha. Que o próximo ano tenha menos estresse, mais risadas, bons passeios e nenhuma galinha atropelada. Ho, ho, ho!'
 ];
 let som=true,ac,tk,limiteNarracao=0;
-const narracao=new Audio(atob('aHR0cHM6Ly9oZXlnZW4tcmVzb3VyY2VzLXByb2QuczMuYW1hem9uYXdzLmNvbS90ZXh0X3RvX3NwZWVjaC9iZmIzYjNjZTQ5MjM0MWM4OTEyOTczMmE2NWExOWZmMS85Y2U1ZjYwMWY5ZTA0MzgyYmIyNjE0MWQ1YTNmODM5ZC9pZCUzRGZmYTZjYTBiOGRmNGY1MWFhNjc2OWZmYjVhOThlMzg1Lndhdj9YLUFtei1BbGdvcml0aG09QVdTNC1ITUFDLVNIQTI1NiZYLUFtei1DcmVkZW50aWFsPUFLSUEzRkxENFMzQTRLS1VPNk9WJTJGMjAyNjEyMjUlMkZ1cyUyRmVhc3QtMiUyRnMzJTJGd2FzNF9yZXF1ZXN0JlgtQW16LURhdGU9MjAyNjEyMjVUMTIzNzM4WiZYLUFtei1FeHBpcmVzPTYwNDgwMCZYLUFtei1TaWduZWRIZWFkZXJzPWhvc3QmWC1BbXotU2lnbmF0dXJlPTMwYjg3MjNiM2ZjODgwNjBjZDg1ODhlYTQ1YzVkMmNkNDk2ODg4MjBkYThiODcyNzI5OTQzNTQ0NmQyZTJhYg'));narracao.preload='auto';
+const narracao=new Audio(atob('aHR0cHM6Ly9oZXlnZW4tcmVzb3VyY2VzLXByb2QuczMuYW1hem9uYXdzLmNvbS90ZXh0X3RvX3NwZWVjaC9iZmIzYjNjZTQ5MjM0MWM4OTEyOTczMmE2NWExOWZmMS85Y2U1ZjYwMWY5ZTA0MzgyYmIyNjE0MWQ1YTNmODM5ZC9pZCUzRGZmYTZjYTBiOGRiZjRmNTFhNjc2OWZmYjVhOThlMzg1Lndhdj9YLUFtei1BbGdvcml0aG09QVdTNC1ITUFDLVNIQTI1NiZYLUFtei1DcmVkZW50aWFsPUFLSUEzRkxENFMzQTRLS1VPNk9WJTJGMjAyNjEyMjUlMkZ1cyUyRmVhc3QtMiUyRnMzJTJGd2FzNF9yZXF1ZXN0JlgtQW16LURhdGU9MjAyNjEyMjVUMTIzNzM4WiZYLUFtei1FeHBpcmVzPTYwNDgwMCZYLUFtei1TaWduZWRIZWFkZXJzPWhvc3QmWC1BbXotU2lnbmF0dXJlPTMwYjg3MjNiM2ZjODgwY2JjZDg1MDA2M2I3YWJhYmM1NDg5Yzg4MjBkYThiODcyNzI5OTk0MzU0NDZkMmUyYWI'));narracao.preload='auto';
 narracao.ontimeupdate=()=>{if(limiteNarracao && narracao.currentTime>=limiteNarracao){narracao.pause();limiteNarracao=0}};
-const FAIXAS=[[0.332,17.117],[18.95,33.865],[34.339,67.913],[68.387,82.141],[82.568,99.999],[101.745,114.071],[115.642,127.2],[127.4,148.579],[148.959,166.162],[166.806,185.879],[186.14,200.177],[200.968,208.885],[210.07,217.417],[217.816,230.56],[230.933,243.577],[244.062,255.8],[257.098,269.826]];
+const FAIXAS=[[0.332,17.117],[18.95,33.865],[34.339,67.913],[68.387,82.141],[82.568,99.999],[101.745,114.071],[115.642,127.2],[127.4,148.579],[148.959,166.162],[166.806,185.879],[186.14,200.177],[200.968,208.885],[210.07,217.417],[217.816,243.577],[244.062,255.8],[257.098,269.826]];
 function fala(t){const b=$('#noel');clearInterval(tk);b.hidden=!t;if(!t)return;const p=b.querySelector('p');p.textContent='';let i=0;tk=setInterval(()=>{p.textContent=t.slice(0,++i);if(i>=t.length)clearInterval(tk)},24);
 // Narração real do Noel, sincronizada por cena.
 const faixa=FAIXAS[at];
