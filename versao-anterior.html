@@ -1,0 +1,149 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#14231d">
+<meta name="description" content="Um pequeno especial de Natal, escrito com piadas que só fazem sentido para Julia e Darly.">
+<title>Um Natal com a Julia — especial de fim de ano</title>
+<style>
+:root{--forest:#14231d;--forest2:#20372c;--cream:#f7f0e4;--paper:#fffaf1;--red:#a83b35;--gold:#d9b56e;--ink:#292a24;--muted:#817b70;--line:#e8ddcb}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;min-height:100vh;background:radial-gradient(ellipse at 50% -10%,#355544 0,#1b3026 42%,#101c17 100%);color:var(--cream);font-family:Georgia,'Times New Roman',serif;overflow-x:hidden}
+body:before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.12;z-index:5;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.22'/%3E%3C/svg%3E");mix-blend-mode:soft-light}
+button,input{font:inherit}
+button{cursor:pointer}
+#shell{width:min(100%,760px);min-height:100svh;margin:auto;padding:22px 20px 46px;position:relative}
+.topline{display:flex;justify-content:space-between;align-items:center;gap:12px;color:#e7d7b9;font:10px/1.4 system-ui,sans-serif;letter-spacing:.18em;text-transform:uppercase;opacity:.8}
+.topline .dot{width:5px;height:5px;border-radius:50%;background:var(--gold);display:inline-block;margin:0 8px 1px}
+#progress{display:flex;gap:5px;margin:19px 0 28px}
+#progress span{height:3px;flex:1;background:#ffffff24;border-radius:9px;transition:background .3s}
+#progress span.done{background:var(--gold)}
+#stage{min-height:590px;display:flex;align-items:center;justify-content:center}
+.panel{width:100%;background:var(--paper);color:var(--ink);border-radius:5px;padding:clamp(24px,5vw,48px);box-shadow:0 25px 70px #0006;position:relative;overflow:hidden;animation:arrive .55s cubic-bezier(.2,.8,.2,1) both}
+.panel:before{content:"";position:absolute;inset:10px;border:1px solid #d9cbb6;pointer-events:none}
+@keyframes arrive{from{opacity:0;transform:translateY(18px) scale(.99)}to{opacity:1;transform:none}}
+.eyebrow{font:10px/1.4 system-ui,sans-serif;letter-spacing:.2em;text-transform:uppercase;color:var(--red);margin-bottom:16px;font-weight:700}
+h1,h2,h3,p{position:relative}
+h1{font-size:clamp(42px,9vw,76px);line-height:.94;letter-spacing:-.055em;font-weight:500;margin:0 0 22px}
+h2{font-size:clamp(29px,6vw,46px);line-height:1.02;letter-spacing:-.04em;font-weight:500;margin:0 0 18px}
+h3{font-size:23px;font-weight:500;margin:0 0 10px}
+p{font-size:17px;line-height:1.58;margin:0 0 15px}
+.small{font:12px/1.5 system-ui,sans-serif;color:var(--muted)}
+.center{text-align:center}
+.rule{height:1px;background:var(--line);margin:24px 0}
+.btnrow{display:flex;gap:10px;flex-wrap:wrap;margin-top:25px;position:relative;z-index:2}
+.btn{border:0;border-radius:3px;background:var(--red);color:white;padding:14px 20px;font:700 12px system-ui,sans-serif;letter-spacing:.09em;text-transform:uppercase;box-shadow:0 4px 0 #762b27;transition:transform .15s,box-shadow .15s}
+.btn:active{transform:translateY(3px);box-shadow:0 1px 0 #762b27}
+.btn.secondary{background:transparent;color:var(--ink);border:1px solid #b9aa95;box-shadow:none}
+.btn.gold{background:#d8b66f;color:#2b281e;box-shadow:0 4px 0 #a98b4e}
+.stageart{min-height:170px;display:flex;align-items:center;justify-content:center;margin:18px 0 24px;position:relative}
+.tree{font-size:100px;filter:drop-shadow(0 10px 10px #0002);animation:sway 4s ease-in-out infinite}
+@keyframes sway{50%{transform:rotate(2deg)}}
+.tag{display:inline-block;border:1px solid #c9bba5;padding:6px 10px;font:10px system-ui,sans-serif;letter-spacing:.15em;text-transform:uppercase;color:#776b5b}
+.quote{border-left:3px solid var(--gold);padding:10px 0 10px 17px;margin:20px 0;font-size:19px;line-height:1.4}
+.chat{display:grid;gap:10px;margin:20px 0}
+.bubble{max-width:88%;padding:12px 15px;border-radius:14px;font:14px/1.45 system-ui,sans-serif;background:#eee5d8;position:relative}
+.bubble.right{justify-self:end;background:#dbe8d8}
+.bubble small{display:block;font-size:9px;letter-spacing:.06em;color:#777;margin-top:6px;text-align:right}
+.interaction{background:#f0e8db;border:1px solid #e0d4c1;padding:17px;margin:22px 0 5px;position:relative}
+.interaction label{display:block;font:10px system-ui,sans-serif;letter-spacing:.15em;text-transform:uppercase;color:#8c453b;margin-bottom:11px}
+.choice{display:flex;gap:8px;flex-wrap:wrap}
+.choice button{background:var(--paper);border:1px solid #cdbfa9;border-radius:2px;padding:10px 13px;font:12px system-ui,sans-serif;color:var(--ink)}
+.choice button:hover{border-color:var(--red)}
+.result{min-height:28px;margin-top:12px;font:13px/1.5 system-ui,sans-serif;color:#5e5145}
+.plane-scene{height:160px;width:100%;background:linear-gradient(180deg,#d8e4e1,#f2ead9 76%);position:relative;overflow:hidden;border:1px solid #d9d0c2}
+.plane-scene:after{content:"";position:absolute;left:0;right:0;bottom:24px;height:1px;background:#b8b0a4}
+.plane-icon{position:absolute;top:43px;left:-70px;font:42px system-ui,sans-serif;animation:fly 7s linear infinite}
+@keyframes fly{to{left:110%}}
+.qr{width:118px;height:118px;background:white;border:8px solid white;box-shadow:0 0 0 1px #c9bda9;display:grid;grid-template-columns:repeat(9,1fr);gap:2px;transform:rotate(-4deg)}
+.qr i{background:#25332a}
+.qr i:nth-child(3n),.qr i:nth-child(7n+2),.qr i:nth-child(11n){background:transparent}
+.qr i:nth-child(1),.qr i:nth-child(2),.qr i:nth-child(10),.qr i:nth-child(19),.qr i:nth-child(9),.qr i:nth-child(18),.qr i:nth-child(27){background:#25332a}
+.road{height:105px;width:100%;background:repeating-linear-gradient(90deg,#565b58 0 50px,#636965 50px 100px);position:relative;overflow:hidden;border-bottom:9px solid #d0c7b8}
+.road:after{content:"";position:absolute;top:50%;left:0;right:0;border-top:2px dashed #eee2c9}
+.car{position:absolute;left:5%;top:22px;font:46px system-ui,sans-serif;z-index:1;transition:left 1.5s ease}
+.lilica{font-size:72px;filter:drop-shadow(0 5px 4px #0002)}
+.polaroids{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:20px 0}
+.polaroid{background:#fff;padding:9px 9px 13px;box-shadow:0 5px 15px #0001;transform:rotate(-2deg)}
+.polaroid:nth-child(2){transform:rotate(2deg);margin-top:14px}
+.polaroid:nth-child(3){transform:rotate(-1deg)}
+.photo-placeholder{aspect-ratio:3/4;background:linear-gradient(145deg,#d7c7ad,#eee4d4);display:grid;place-items:center;color:#897d6c;font:11px system-ui,sans-serif;text-align:center;padding:8px}
+.polaroid b{display:block;text-align:center;font:11px system-ui,sans-serif;margin-top:9px;color:#5e5449}
+.uploads{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:20px 0}
+.upload{background:#f1e9dc;border:1px dashed #b9aa95;padding:12px;text-align:center;min-width:0}
+.upload .preview{width:100%;aspect-ratio:3/4;background:#e5d9c8;display:grid;place-items:center;overflow:hidden;color:#8b7c68;font:11px system-ui,sans-serif;margin-bottom:9px}
+.preview img{width:100%;height:100%;object-fit:cover}
+.upload label{display:block;font:11px system-ui,sans-serif;font-weight:700;margin-bottom:7px}
+.upload input{width:100%;font:10px system-ui,sans-serif}
+.note{font:11px/1.5 system-ui,sans-serif;color:#776c60;background:#f0e8db;padding:11px 13px}
+.narrator{display:flex;align-items:center;gap:12px;margin-top:23px;padding-top:17px;border-top:1px solid var(--line)}
+.narrator .mic{width:34px;height:34px;display:grid;place-items:center;background:var(--forest);color:#f8eedb;border-radius:50%;font:14px system-ui,sans-serif}
+.narrator div:last-child{font:11px/1.45 system-ui,sans-serif;color:#766a5c}
+.narrator strong{display:block;color:#453b30;font-size:12px}
+#voiceStatus{font:10px system-ui,sans-serif;color:#827565;margin-top:8px;min-height:14px}
+.snow{position:fixed;top:-15px;z-index:0;color:#f7f0e4;opacity:.45;pointer-events:none;animation:fall linear forwards}
+@keyframes fall{to{transform:translateY(110vh) translateX(25px);opacity:0}}
+#footer{display:flex;justify-content:space-between;gap:10px;align-items:center;margin-top:18px;color:#d9c9a9;font:10px system-ui,sans-serif;letter-spacing:.1em;text-transform:uppercase}
+.hidden{display:none!important}
+@media(max-width:560px){#shell{padding:17px 13px 34px}#stage{min-height:0}.panel{padding:29px 23px}.panel:before{inset:7px}.polaroids{gap:7px}.polaroid{padding:6px 6px 10px}.polaroid b{font-size:9px}.uploads{grid-template-columns:1fr}.upload{display:grid;grid-template-columns:86px 1fr;gap:10px;align-items:center;text-align:left}.upload .preview{grid-row:span 2;margin:0}.upload label{margin:0}.upload input{font-size:10px}.topline{font-size:9px}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation-duration:.01ms!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<main id="shell">
+  <div class="topline"><span>Especial de Natal <i class="dot"></i> edição particular</span><span>Julia & Darly</span></div>
+  <div id="progress" aria-label="Progresso"></div>
+  <div id="stage" aria-live="polite"></div>
+  <div id="footer"><span id="counter">Prólogo</span><span>feito sem discrição nenhuma</span></div>
+</main>
+<script>
+(()=>{
+const stage=document.getElementById('stage'),progress=document.getElementById('progress'),counter=document.getElementById('counter');
+const titles=['Abertura','Número errado','Assunto: aviões','Discrição','Autoescola','Lilica & afins','O presente','As fotografias','Créditos finais'];
+let page=0,voiceOn=true,voice=null,voices=[],snowTimer;
+const scenes=[
+{label:'PRÓLOGO · 25 DE DEZEMBRO',title:'Um Natal com<br><em>a Julia.</em>',body:'Uma retrospectiva não oficial de duas pessoas que conseguem transformar qualquer assunto em uma conversa paralela.',voice:'Ah, o Natal. Luzes, presentes, comida boa e aquela sensação de que alguém está preparando alguma coisa. Neste caso, alguém realmente está. E, como de costume, sem muita discrição.',art:'<div class="stageart"><div class="tree">🎄</div></div>',button:'Dar play nessa história',action:()=>go(1)},
+{label:'30 DE OUTUBRO · 20:14',title:'Toda história precisa de uma primeira frase.',body:'A nossa começou com uma abordagem comercial bastante promissora.',art:'<div class="chat"><div class="bubble right">Você pode me dar 30 mil de crédito na Marisol?<small>Maciel · 20:14</small></div><div class="bubble">Número errado….<small>Julinha · 20:14</small></div><div class="bubble right">Kkkkkkkk<small>Maciel · 20:14</small></div></div>',voice:'A primeira conversa já começou com o Darly pedindo trinta mil de crédito na Marisol. Julia respondeu: número errado. Uma recepção calorosa. Quase um atendimento premium.',interaction:'<div class="interaction"><label>Reação oficial da produção</label><div class="choice"><button data-choice="credito">Tentar novamente</button><button data-choice="desistir">Aceitar a derrota</button></div><div class="result" id="result"></div></div>',next:'E isso foi só o começo',action:()=>{}},
+{label:'O ASSUNTO QUE SEMPRE VOLTA',title:'Aviões. Muitos aviões.',body:'Quando o assunto é aviação, o Darly perde um pouco a capacidade de ser breve. Julia, por outro lado, tenta descobrir se ele está falando sério.',art:'<div class="plane-scene"><span class="plane-icon">✈</span></div><div class="quote">“5 voltas de avião?”<br><span class="small">A pergunta que quase encerrou o passeio antes de começar.</span></div>',voice:'Em algum momento surgiu um convite para conhecer uma exposição de aeronaves. Darly explicou com entusiasmo. Julia perguntou se era sério, se teria voo, se eram cinco voltas de avião. Não eram. Era só uma exposição. O susto passou. O assunto, aparentemente, não.',interaction:'<div class="interaction"><label>O que estava planejado?</label><div class="choice"><button data-choice="voo">Cinco voltas de avião</button><button data-choice="exposicao">Uma exposição de aeronaves</button></div><div class="result" id="result"></div></div>',next:'Próxima cena',action:()=>{}},
+{label:'03 DE NOVEMBRO · 11:46',title:'Discrição é uma questão de perspectiva.',body:'Um bom dia diferente pós-feriadão. Com um QR Code gigantesco, impresso no trabalho, tentando não chamar atenção de ninguém.',art:'<div class="stageart"><div class="qr" aria-label="Ilustração de QR code">'+Array.from({length:81},(_,i)=>'<i></i>').join('')+'</div></div><div class="quote">“100% discreto. Uma das minhas habilidades.”</div>',voice:'Teve também o bom dia com QR Code. Um QR Code gigantesco, impresso com todo o cuidado para ninguém perceber. Julia ficou encantada com tanta dedicação. Quase não viu em cima da mesa. Quase.',interaction:'<div class="interaction"><label>Avaliação de discrição</label><div class="choice"><button data-choice="discreto">100% discreto</button><button data-choice="obvio">Discreto igual um trio elétrico</button></div><div class="result" id="result"></div></div>',next:'Continuar',action:()=>{}},
+{label:'AULAS DE DIREÇÃO · UM CAPÍTULO À PARTE',title:'A galinha passa bem. Talvez.',body:'Julia foi aprender a dirigir com o pai. Depois, contou que achava que tinha atropelado uma galinha. O pai discordou. A investigação foi encerrada por falta de provas e excesso de confiança paterna.',art:'<div class="road"><span class="car" id="car">🚗</span></div>',voice:'Julia foi aprender a dirigir. Tudo parecia tranquilo, até surgir a possibilidade de uma galinha ter entrado para a estatística. O pai disse que não aconteceu. Darly imediatamente abriu o departamento de estatísticas: taxa de galinhas na região caindo drasticamente.',interaction:'<div class="interaction"><label>Reconstituir o ocorrido</label><div class="choice"><button data-choice="galinha">A galinha estava no caminho</button><button data-choice="pai">O pai declarou que estava tudo bem</button></div><div class="result" id="result"></div></div>',next:'A próxima lembrança',action:()=>{}},
+{label:'PARTICIPAÇÃO ESPECIAL · LILICA',title:'Uma carreira paralela em figurinhas.',body:'Julia pediu figurinhas novas da Lilica. Darly fez algumas. Julia começou a usar com os clientes. E assim nasceu uma pequena operação de comunicação não oficial.',art:'<div class="stageart"><div class="lilica">🐶</div></div><div class="tag">Setor de figurinhas & relações públicas</div>',voice:'Em meio a conversas sobre trabalho, apareceu a Lilica. Julia pediu figurinhas novas. Darly foi lá e fez. Depois ela contou que usava com os clientes. Finalmente um projeto com adoção real no mercado.',interaction:'<div class="interaction"><label>Relatório de adoção</label><div class="choice"><button data-choice="sucesso">Uso recorrente pelos clientes</button><button data-choice="fracasso">Projeto engavetado</button></div><div class="result" id="result"></div></div>',next:'Falta falar de uma coisa',action:()=>{}},
+{label:'26 DE NOVEMBRO · PRESENTES',title:'A vaquinha tinha regras próprias.',body:'Darly lembrou que ajudou nas vaquinhas de aniversário e reivindicou seu presente. Julia apresentou uma proposta compatível com o orçamento e com a personalidade do projeto.',art:'<div class="stageart"><div style="font-size:86px">🎁</div></div><div class="quote">“Vai ganhar um avião de isopor.”<br><span class="small">Julinha, negociadora-chefe.</span></div>',voice:'Chegou a hora da vaquinha. Darly lembrou que tinha ajudado nos aniversários e que também merecia presente. Pediu um Civic. Julia apresentou uma contraproposta: um avião de isopor. A negociação foi encerrada sem acordo, mas com risadas.',interaction:'<div class="interaction"><label>Escolha o presente do Darly</label><div class="choice"><button data-choice="civic">Um Civic</button><button data-choice="isopor">Um avião de isopor</button></div><div class="result" id="result"></div></div>',next:'Guardar as lembranças',action:()=>{}},
+{label:'ÁLBUM DE FAMÍLIA · QUASE',title:'Agora entram as fotografias.',body:'Não precisa existir uma foto perfeita dos dois para contar uma história. Às vezes, ela está numa foto sua, numa foto dela, num lugar que vocês conheceram ou numa coisa que virou piada depois.',art:'<div class="polaroids"><div class="polaroid"><div class="photo-placeholder" id="ph1">Sua foto<br>entra aqui</div><b>Darly</b></div><div class="polaroid"><div class="photo-placeholder" id="ph2">Foto dela<br>entra aqui</div><b>Julia</b></div><div class="polaroid"><div class="photo-placeholder" id="ph3">Um lugar ou<br>momento</div><b>Coisas nossas</b></div></div>',voice:'E agora entram as fotografias. Não precisa ter uma foto perfeita dos dois. Pode ser uma foto sua, uma dela, um lugar, um detalhe, qualquer coisa que faça vocês lembrarem de um momento. A história também mora nessas imagens.',uploads:'<div class="uploads"><div class="upload"><div class="preview" id="preview1">Sua foto</div><div><label for="photo1">Darly</label><input id="photo1" type="file" accept="image/*" data-preview="preview1" data-polaroid="ph1"></div></div><div class="upload"><div class="preview" id="preview2">Foto dela</div><div><label for="photo2">Julia</label><input id="photo2" type="file" accept="image/*" data-preview="preview2" data-polaroid="ph2"></div></div><div class="upload"><div class="preview" id="preview3">Momento / lugar</div><div><label for="photo3">Coisas nossas</label><input id="photo3" type="file" accept="image/*" data-preview="preview3" data-polaroid="ph3"></div></div></div><div class="note">As fotos escolhidas aqui aparecem apenas como prévia neste navegador. Para ficarem no site público, envie os arquivos originais aqui na conversa e eu adiciono ao repositório.</div>',next:'Ver o encerramento',action:()=>{}},
+{label:'CRÉDITOS FINAIS',title:'Bom. Era isso.',body:'No meio de aviões, QR Codes, galinhas, figurinhas e presentes de isopor, a gente acabou juntando um monte de pequenas histórias.',voice:'No fim, é isso. Um monte de conversas que começaram sem grande planejamento e acabaram virando lembranças. Não vou fingir que tudo foi cinematográfico. Teve prédio errado, piada ruim e uma galinha possivelmente envolvida. Mas foi muito bom dividir esses pedaços do cotidiano com você. Feliz Natal, Julia. E, por favor, não aceite o avião de isopor sem negociar.',art:'<div class="stageart"><div class="tree">🎄</div></div><div class="center"><span class="tag">Fim do especial. Talvez.</span></div>',next:'Assistir de novo',action:()=>go(0)}
+];
+function buildProgress(){progress.innerHTML='';scenes.forEach((_,i)=>{const s=document.createElement('span');if(i<=page)s.className='done';progress.appendChild(s)});counter.textContent=titles[page]||''}
+function speak(text,onDone){if(!voiceOn||!('speechSynthesis'in window)){document.getElementById('voiceStatus').textContent='Narração em texto — áudio não disponível neste navegador.';if(onDone)setTimeout(onDone,900);return}
+speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(text);const v=voices.find(x=>/pt-BR/i.test(x.lang))||voices.find(x=>/^pt/i.test(x.lang));if(v)u.voice=v;u.lang=v?.lang||'pt-BR';u.rate=.92;u.pitch=.94;u.volume=1;u.onstart=()=>{const el=document.getElementById('voiceStatus');if(el)el.textContent='O narrador está falando…'};u.onend=()=>{const el=document.getElementById('voiceStatus');if(el)el.textContent='O narrador terminou. Você pode continuar.';if(onDone)onDone()};u.onerror=()=>{const el=document.getElementById('voiceStatus');if(el)el.textContent='A voz não ficou disponível. Leia a legenda na tela.';if(onDone)onDone()};speechSynthesis.speak(u)}
+function render(){buildProgress();const s=scenes[page];stage.innerHTML='<section class="panel"><div class="eyebrow">'+s.label+'</div><h2>'+s.title+'</h2><p>'+s.body+'</p>'+(s.art||'')+(s.interaction||'')+(s.uploads||'')+'<div class="narrator"><span class="mic">♪</span><div><strong>O narrador</strong>Voz masculina do aparelho, com interpretação em português brasileiro.</div></div><div id="voiceStatus">A narração está pronta.</div><div class="btnrow"><button class="btn gold" id="listen">Ouvir narração</button><button class="btn" id="next">'+(s.next||'Continuar')+'</button>'+(page>0?'<button class="btn secondary" id="prev">Voltar</button>':'')+'</div></section>';
+document.getElementById('listen').onclick=()=>speak(s.voice);document.getElementById('next').onclick=()=>{if(page===0){document.getElementById('next').disabled=true;speak(s.voice,()=>go(1));}else if(page===scenes.length-1){go(0)}else{go(page+1)}};const prev=document.getElementById('prev');if(prev)prev.onclick=()=>go(page-1);
+stage.querySelectorAll('[data-choice]').forEach(b=>b.onclick=()=>choice(b.dataset.choice));
+stage.querySelectorAll('input[type=file]').forEach(inp=>inp.addEventListener('change',photoPreview));
+if(page===4){const car=document.getElementById('car');if(car){setTimeout(()=>car.style.left='72%',300)}}
+}
+function choice(key){const r=document.getElementById('result');const responses={
+credito:'A produção recomenda não solicitar novo limite de crédito neste momento.',
+desistir:'Foi o que aconteceu. Mas a conversa continuou. Aparentemente, o atendimento não era tão ruim.',
+voo:'Não. Ninguém ia voar. Julia já estava pronta para cancelar a ideia inteira. KKKK.',
+exposicao:'Correto. Exposição de aeronaves, almoço junto e um Darly explicando motores com brilho nos olhos.',
+discreto:'A equipe de auditoria discorda, mas respeita sua confiança.',
+obvio:'Correto. A impressora provavelmente foi ouvida no quarteirão inteiro.',
+galinha:'A principal hipótese. A galinha não foi localizada para comentar.',
+pai:'O pai apresentou uma negativa oficial. Caso encerrado por autoridade paterna.',
+sucesso:'Correto. As figurinhas ganharam o mercado. O departamento comemora.',
+fracasso:'Falso. Julia disse que usava com os clientes. A adoção foi maior que a expectativa.',
+civic:'Pedido registrado. Prazo de entrega: quando a vaquinha aceitar financiamento.',
+isopor:'Escolha da diretoria. Aerodinâmica duvidosa, custo competitivo.'
+};r.textContent=responses[key]||'A produção tomou nota.'}
+function photoPreview(e){const f=e.target.files&&e.target.files[0];if(!f)return;const url=URL.createObjectURL(f);const preview=document.getElementById(e.target.dataset.preview);const polaroid=document.getElementById(e.target.dataset.polaroid);preview.innerHTML='<img src="'+url+'" alt="Prévia da foto escolhida">';if(polaroid)polaroid.innerHTML='<img src="'+url+'" alt="Foto escolhida" style="width:100%;height:100%;object-fit:cover">'}
+function go(n){if('speechSynthesis'in window)speechSynthesis.cancel();page=Math.max(0,Math.min(scenes.length-1,n));render();window.scrollTo({top:0,behavior:'smooth'})}
+function snow(){const el=document.createElement('span');el.className='snow';el.textContent=Math.random()>.5?'✳':'·';el.style.left=Math.random()*100+'vw';el.style.fontSize=(9+Math.random()*12)+'px';el.style.animationDuration=(5+Math.random()*7)+'s';document.body.appendChild(el);setTimeout(()=>el.remove(),13000)}
+if('speechSynthesis'in window){voices=speechSynthesis.getVoices();speechSynthesis.onvoiceschanged=()=>{voices=speechSynthesis.getVoices()}}
+setInterval(snow,650);
+render();
+})();
+</script>
+</body>
+</html>
