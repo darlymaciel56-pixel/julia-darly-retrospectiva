@@ -290,7 +290,7 @@ const NOEL=[
 'Feliz Natal, Julinha. Que venham mais histórias, mais risadas e mais motivos para esse velho voltar aqui no ano que vem. E, pelo amor de Deus, alguém compre protetor solar para esse piloto. Ho, ho, ho!'
 ];
 
-let som=truelet som=true,ac,tk,limiteNarracao=0;
+let som=true,ac,tk,limiteNarracao=0;
 const narracao=new Audio('https://heygen-resources-prod.s3.amazonaws.com/text_to_speech/bfb3b3ce492341c89129732a65a19ff1/9ce5f601f9e04382bb26141d5a3f839d/id%3D02bac7ffc04049589dcaf504eb6531f9.wav?X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Credential=AKIA3FLD4S3A4KKUO6OV%2F20261225%2Fus-east-2%2Fs3%2Faws4_request&X-Amz-Date=20261225T123638Z&X-Amz-Expires=604800&X-Amz-SignedHeaders=host&X-Amz-Signature=7ce1724e556b9fb591dff0b2159cf3d1507dde9e8dbcaa6f46c0deeb229b4202');narracao.preload='auto';
 narracao.ontimeupdate=()=>{if(limiteNarracao && narracao.currentTime>=limiteNarracao){narracao.pause();limiteNarracao=0}};
 const FAIXAS=[[0,21.836],[21.836,38.52],[38.52,61.603],[61.603,79.215],[79.215,105.126],[105.126,122.175],[122.175,140.016],[140.016,157.364],[157.364,176.975],[176.975,200.12],[200.12,213.987],[213.987,225.383],[225.383,237.465],[237.465,251.973],[251.973,263.769],[263.769,280.041]];
