@@ -200,11 +200,12 @@ function fujao(b,falas,fim){let n=0;const foge=e=>{if(n>=falas.length)return;e.p
 b.style.transition='transform .2s';b.onpointerdown=foge;b.onmouseenter=foge;b.onclick=()=>{if(n>=falas.length)fim()}}
 
 const Q=[
-['O que a Julinha acha que atropelou na aula de carro?',['Uma galinha','O policial','A calçada'],0,'Segundo o pai, a galinha passa bem.'],
-['No apê novo, segundo ela, o travesseiro podia ser…',['Uma almofada','Um saco de arroz','Um pug'],1,'Pelo menos um dia seria útil.'],
-['Passar no psicotécnico prova cientificamente que…',['Ela dirige bem','Ela não é louca','Nada'],1,'O laudo é dela. Eu não assino.'],
-['Se tivesse um gay anão naquele consultório…',['Ela fazia amizade','Ela ia embora','Já tinha brigado'],2,'Paciência: 0%.'],
-['“Era só do gloss?” Qual é a verdade?',['Era só o gloss','Claro que não','Que gloss?'],1,'O gloss sempre foi desculpa. 🤫']];
+['Qual foi a primeira proposta comercial do Maciel para a Julinha?',['Um jantar romântico','Trinta mil de crédito na Marisol','Uma sociedade numa companhia aérea'],1,'E a resposta foi “Número errado”. O setor financeiro foi mais rápido que o cupido.'],
+['O que havia dentro do QR code que ele chamou de “bom dia discreto”?',['Uma declaração de amor','Um vídeo de gatinho','Um macaco mostrando o dedo do meio'],2,'Isso mesmo. O rapaz imprimiu um outdoor para entregar uma ofensa em alta resolução.'],
+['Na primeira aula improvisada de direção, qual foi a principal suspeita?',['Uma galinha atropelada','Um cone desaparecido','O pai ter perdido a coragem'],0,'O pai disse que não aconteceu. A galinha não foi localizada para comentar.'],
+['Qual assunto científico quase encerrou uma amizade?',['Se peixe sente dor','Se rena sabe estacionar','Se miojo conta como almoço'],0,'Julinha venceu a discussão. O Maciel segue recorrendo da decisão até hoje.'],
+['Qual era a função secundária do boné de Natal?',['Combinar com a camisa','Esconder a careca refletora','Servir de cobertura para o trenó'],1,'A moda passou. A segurança aérea permaneceu. O boné agora é equipamento homologado pelo Noel.']
+];
 
 const CENAS=[
 ()=>{add('<div class="rena-abertura" aria-label="Rena e trenó do Papai Noel">🦌✨🦌 🛷🎅</div><button class="env" id="env" aria-label="Romper o lacre">💌</button><h1 class="centro">Julinha, chegou uma coisa pra você</h1><p class="centro">Não é boleto, não é cobrança e não é chamado de TI.</p><p class="nota centro" id="t">Toca 3 vezes na carta pra romper o lacre</p>');
@@ -213,9 +214,9 @@ let n=0,abriuOuvido=false;$('#env').onclick=()=>{treme();n++;if(!abriuOuvido){ab
 ()=>{add(data('30 de outubro · 20:14')+'<h2>Toda grande história começa bonito.</h2><p>A nossa começou com um golpe.</p><div class="chat"></div>');
 conversa([['eu','Voce pode me dar 30 mil de crédito na marisol?'],['ela','Número errado….']],()=>{add(bicho('beagle')+'<p class="centro">Eu, rejeitado em 40 segundos.</p>');prox('Mas eu insisti')})},
 
-()=>{add(data('3 de novembro')+'<h2>Operação Bom Dia Discreto</h2><p>Imprimi um “bom dia” na empresa sem ninguém perceber. Escaneia aí.</p><button class="qr" id="qr" aria-label="Escanear QR code"></button><div id="r" class="centro"></div>');
+()=>{add(data('3 de novembro · Operação Vingança')+'<h2>O QR code mais discreto da história.</h2><p>Ele imprimiu um quadrado gigantesco no trabalho e chamou aquilo de “bom dia”. Julinha elogiou a dedicação. O Noel sabe a verdade: era uma vingança.</p><button class="qr" id="qr" aria-label="Escanear QR code"></button><p class="nota centro">Aponte a câmera. Assuma o risco.</p><div id="r" class="centro"></div>');
 const q=$('#qr');for(let i=0;i<121;i++){const e=document.createElement('i');if((i*7+i%5)%3)e.className='p';q.appendChild(e)}
-q.onclick=()=>{q.onclick=null;q.classList.add('scan');depois(1500,()=>{q.remove();chuva(['☀️'],20);$('#r').innerHTML='<div class="emoji pop">☀️</div><p><b>BOM DIA!</b></p><div class="msg eu pop">100% discreto. Uma das minhas habilidades</div><div class="msg ela pop">quase que eu não vi aqui na mesa</div>';fala('Um QR code do tamanho de uma porta. Discreto igual eu descendo a chaminé com um trio elétrico.');prox('Depois veio o rolê')})}},
+q.onclick=()=>{q.onclick=null;q.classList.add('scan');depois(1500,()=>{q.remove();treme();$('#r').innerHTML='<div class="pop">'+GORILA+'</div><p><b>BOM DIA, JULINHA. 🖕🐒</b></p><div class="msg eu pop">100% discreto. Uma das minhas habilidades.</div><div class="msg ela pop">“Quase que eu não vi aqui na mesa.”</div><p class="nota">Uma declaração de guerra impressa em papel A4.</p>';fala('Ela escaneou esperando carinho. Recebeu um macaco com o dedo do meio. E o rapaz ainda teve a coragem de chamar aquilo de bom dia. Isso não é romance, é uma sindicância.');prox('O caso continua')})}},
 
 ()=>{add(data('7 de novembro')+'<h2>Primeiro rolê. Vinho na mão. Só faltava um detalhe.</h2><p>Me ajuda: qual é o seu prédio?</p><div class="predios"><button>🏢</button><button>🏢</button><button>🏢</button></div><div id="r" class="centro" aria-live="polite"></div>');
 let erros=0;document.querySelectorAll('.predios button').forEach((b,i)=>b.onclick=()=>{
@@ -273,27 +274,28 @@ $('#s').onclick=()=>ir(at+1);fujao($('#n'),['Número errado…','Tem certeza?','
 ];
 
 const NOEL=[
-'Ho, ho, ho! Atenção, Julinha: ajeita a postura, segura o riso e prepara o coração. O trenó está chegando… e aparentemente o rapaz aqui já tem iluminação própria. Não é aurora boreal, é a careca dele. Vamos começar.',
-'Trinta de outubro. O rapaz pede trinta mil de crédito e acha que isso é flerte. Eu já vi de tudo, mas essa foi nova.',
-'Três de novembro. Ele jura que foi discreto. Ele está na minha lista dos iludidos.',
-'Primeiro encontro. Ele levou vinho, levou coragem, e esqueceu o endereço.',
-'Ele prometeu aviões. O protetor solar ele não prometeu. E cumpriu.',
-'Atenção, menores de idade e renas: agora vai ter um gloss.',
-'Eu dou presentes. Ela deixa gorilas embaixo do mouse. Cada um com seu talento.',
-'A prova de carro. Saí do trenó e me escondi na calçada. Me arrependi.',
-'E no fim veio uma camisa bonita e um boné. O boné tinha uma missão de utilidade pública: controlar o brilho da careca desse rapaz. Ho, ho, ho… refletiu até no meu trenó.',
-'Véspera de Natal. A moça está mais cansada do que eu, e eu trabalho hoje.',
-'Hora da prova. Sem cola. Eu estou vendo.',
-'Resultado saindo. Nota vermelha vai pra lista dos malcriados.',
-'Fotos. Provas documentais. Meu departamento jurídico agradece.',
-'Tá. Agora o velho aqui vai ficar quieto, porque entrou um cisco no meu olho.',
-'Pensa bem. Se disser não, eu trago meia de presente.',
-'Feliz Natal, Julinha. Cuida desse rapaz. Ele dá trabalho, mas vem com nota fiscal de carinho.'
+'Ho, ho, ho... Julinha, senta aqui com o velho Noel. Eu li o histórico. Isso aqui não é uma retrospectiva, é um inquérito com fotos, testemunhas e um rapaz que precisa urgentemente de supervisão adulta.',
+'Tudo começou com o Maciel pedindo trinta mil de crédito na Marisol. Você respondeu: número errado. Em menos de um minuto, ele já tinha sido rejeitado pelo próprio departamento financeiro.',
+'Depois veio o famoso QR code de bom dia. Um quadrado gigantesco, impresso com a discrição de um outdoor na sala de reunião. Você elogiou a dedicação. Ele disse que era cem por cento discreto. Só que o rapaz não queria dar bom dia. Aquilo era uma vingança. Você escaneava e aparecia um macaco mostrando o dedo do meio. Romance moderno: flores, chocolates e um primata sem educação.',
+'No primeiro rolê, ele levou vinho e coragem. O endereço? Esse ficou para a segunda temporada. O prédio era o do meio, mas ele ainda precisou de suporte técnico para localizar a entrada.',
+'Depois teve avião, exposição, acrobacia... O homem falava do aeroclube com brilho nos olhos. Você só queria saber se ia ter cinco voltas de avião. E ele, que sonha em te buscar voando, ainda não consegue buscar o prédio certo.',
+'Aí veio o gloss. Uma desculpa ardida, literalmente. O rapaz aceitou experimentar e descobriu que romance também pode causar sensação de queimadura química.',
+'E a vingança do mouse merece registro histórico. Você não mandou uma cartinha, não mandou um coração. Deixou um gorila mostrando o dedo do meio embaixo do mouse. Isso não é pegadinha, é atendimento ao cliente com ressentimento.',
+'Na autoescola, você contou que talvez tivesse atropelado uma galinha. Seu pai disse que não. O Maciel abriu uma investigação sobre a taxa de mortalidade das galinhas da região. A polícia rodoviária agradece a colaboração.',
+'E o presente? Uma camisa bonita e um boné. Um gesto de carinho e, ao mesmo tempo, um equipamento de segurança pública. Porque aquela careca reflete luz suficiente para orientar aeronaves no nevoeiro.',
+'No fim, entre sono, trabalho, figurinhas da Lilica e discussões importantíssimas sobre se peixe sente dor, vocês foram juntando pequenas histórias. A propósito, você ganhou a discussão do peixe. O sistema nervoso do Maciel segue em análise.',
+'Agora é hora do quiz. Sem consultar o histórico, sem pedir ajuda ao departamento jurídico e, principalmente, sem deixar o Maciel responder. Ele já errou o prédio.',
+'Se acertar tudo, ganha o título de testemunha oficial. Se errar, o Noel arquiva como falta de atenção.',
+'O resultado está aí. Não vou dizer que foi fácil. Eu vi o rapaz tentando configurar uma impressora uma vez.',
+'E aqui estão as provas. Algumas fotos, algumas lembranças e um monte de situações que parecem pequenas até a gente perceber que são justamente elas que ficam.',
+'Maciel, eu vou falar uma coisa: você teve a brilhante ideia de transformar um QR code em provocação, mas pelo menos teve bom gosto na hora de escolher a companhia.',
+'Julinha, se esse rapaz continuar te enchendo o saco em 2027, saiba que o Noel tem uma lista. E o nome dele está escrito com letras bem grandes.',
+'Feliz Natal, Julinha. Que o próximo ano tenha menos estresse, mais risadas, bons passeios e nenhuma galinha atropelada. Ho, ho, ho!'
 ];
 let som=true,ac,tk,limiteNarracao=0;
-const narracao=new Audio(atob('aHR0cHM6Ly9oZXlnZW4tcmVzb3VyY2VzLXByb2QuczMuYW1hem9uYXdzLmNvbS90ZXh0X3RvX3NwZWVjaC9iZmIzYjNjZTQ5MjM0MWM4OTEyOTczMmE2NWExOWZmMS85Y2U1ZjYwMWY5ZTA0MzgyYmIyNjE0MWQ1YTNmODM5ZC9pZCUzRDRlYjhhZjdjNjkxODRkYzRhZmZkZjE5M2I1MjEyYzdkLndhdj9YLUFtei1BbGdvcml0aG09QVdTNC1ITUFDLVNIQTI1NiZYLUFtei1DcmVkZW50aWFsPUFLSUEzRkxENFMzQTRLS1VPNk9WJTJGMjAyNjEyMjUlMkZ1cy1lYXN0LTIlMkZzMyUyRmF3czRfcmVxdWVzdCZYLUFtei1EYXRlPTIwMjYxMjI1VDEyMjIwMlomWC1BbXotRXhwaXJlcz02MDQ4MDAmWC1BbXotU2lnbmVkSGVhZGVycz1ob3N0JlgtQW16LVNpZ25hdHVyZT0zN2E2MTA0ZTdiNjU2YzBjYTdkODVlYTQ1YzVkMmNkNDk2MGE5YzJhMmVlNjRlYTYwNjM3MDgyYzIyMzYxMTg1'));narracao.preload='auto';
+const narracao=new Audio(atob('aHR0cHM6Ly9oZXlnZW4tcmVzb3VyY2VzLXByb2QuczMuYW1hem9uYXdzLmNvbS90ZXh0X3RvX3NwZWVjaC9iZmIzYjNjZTQ5MjM0MWM4OTEyOTczMmE2NWExOWZmMS85Y2U1ZjYwMWY5ZTA0MzgyYmIyNjE0MWQ1YTNmODM5ZC9pZCUzRGZmYTZjYTBiOGRmNGY1MWFhNjc2OWZmYjVhOThlMzg1Lndhdj9YLUFtei1BbGdvcml0aG09QVdTNC1ITUFDLVNIQTI1NiZYLUFtei1DcmVkZW50aWFsPUFLSUEzRkxENFMzQTRLS1VPNk9WJTJGMjAyNjEyMjUlMkZ1cyUyRmVhc3QtMiUyRnMzJTJGd2FzNF9yZXF1ZXN0JlgtQW16LURhdGU9MjAyNjEyMjVUMTIzNzM4WiZYLUFtei1FeHBpcmVzPTYwNDgwMCZYLUFtei1TaWduZWRIZWFkZXJzPWhvc3QmWC1BbXotU2lnbmF0dXJlPTMwYjg3MjNiM2ZjODgwNjBjZDg1ODhlYTQ1YzVkMmNkNDk2ODg4MjBkYThiODcyNzI5OTQzNTQ0NmQyZTJhYg'));narracao.preload='auto';
 narracao.ontimeupdate=()=>{if(limiteNarracao && narracao.currentTime>=limiteNarracao){narracao.pause();limiteNarracao=0}};
-const FAIXAS=[[0.299,17.23],[17.614,25.848],[26.506,32.011],[32.437,37.386],[37.881,43.172],[43.513,47.951],[48.377,53.646],[53.987,59.022],[59.602,73.914],[74.255,79.162],[79.546,82.362],[82.894,86.99],[87.417,91.726],[92.238,96.918],[97.259,100.8],[101.27,108.075]];
+const FAIXAS=[[0.332,17.117],[18.95,33.865],[34.339,67.913],[68.387,82.141],[82.568,99.999],[101.745,114.071],[115.642,127.2],[127.4,148.579],[148.959,166.162],[166.806,185.879],[186.14,200.177],[200.968,208.885],[210.07,217.417],[217.816,230.56],[230.933,243.577],[244.062,255.8],[257.098,269.826]];
 function fala(t){const b=$('#noel');clearInterval(tk);b.hidden=!t;if(!t)return;const p=b.querySelector('p');p.textContent='';let i=0;tk=setInterval(()=>{p.textContent=t.slice(0,++i);if(i>=t.length)clearInterval(tk)},24);
 // Narração real do Noel, sincronizada por cena.
 const faixa=FAIXAS[at];
