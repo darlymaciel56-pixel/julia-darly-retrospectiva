@@ -290,17 +290,22 @@ const NOEL=[
 'Pensa bem. Se disser não, eu trago meia de presente.',
 'Feliz Natal, Julinha. Cuida desse rapaz. Ele dá trabalho, mas vem com nota fiscal de carinho.'
 ];
-let som=true,ac,tk;
+let som=true,ac,tk,limiteNarracao=0;
+const narracao=new Audio(atob('aHR0cHM6Ly9oZXlnZW4tcmVzb3VyY2VzLXByb2QuczMuYW1hem9uYXdzLmNvbS90ZXh0X3RvX3NwZWVjaC9iZmIzYjNjZTQ5MjM0MWM4OTEyOTczMmE2NWExOWZmMS85Y2U1ZjYwMWY5ZTA0MzgyYmIyNjE0MWQ1YTNmODM5ZC9pZCUzRDRlYjhhZjdjNjkxODRkYzRhZmZkZjE5M2I1MjEyYzdkLndhdj9YLUFtei1BbGdvcml0aG09QVdTNC1ITUFDLVNIQTI1NiZYLUFtei1DcmVkZW50aWFsPUFLSUEzRkxENFMzQTRLS1VPNk9WJTJGMjAyNjEyMjUlMkZ1cy1lYXN0LTIlMkZzMyUyRmF3czRfcmVxdWVzdCZYLUFtei1EYXRlPTIwMjYxMjI1VDEyMjIwMlomWC1BbXotRXhwaXJlcz02MDQ4MDAmWC1BbXotU2lnbmVkSGVhZGVycz1ob3N0JlgtQW16LVNpZ25hdHVyZT0zN2E2MTA0ZTdiNjU2YzBjYTdkODVlYTQ1YzVkMmNkNDk2MGE5YzJhMmVlNjRlYTYwNjM3MDgyYzIyMzYxMTg1'));narracao.preload='auto';
+narracao.ontimeupdate=()=>{if(limiteNarracao && narracao.currentTime>=limiteNarracao){narracao.pause();limiteNarracao=0}};
+const FAIXAS=[[0.299,17.23],[17.614,25.848],[26.506,32.011],[32.437,37.386],[37.881,43.172],[43.513,47.951],[48.377,53.646],[53.987,59.022],[59.602,73.914],[74.255,79.162],[79.546,82.362],[82.894,86.99],[87.417,91.726],[92.238,96.918],[97.259,100.8],[101.27,108.075]];
 function fala(t){const b=$('#noel');clearInterval(tk);b.hidden=!t;if(!t)return;const p=b.querySelector('p');p.textContent='';let i=0;tk=setInterval(()=>{p.textContent=t.slice(0,++i);if(i>=t.length)clearInterval(tk)},24);
-// A voz do navegador não é um ator gravado: usamos pausas e frases curtas para dar ritmo de narrador.
-if(som&&'speechSynthesis' in window){speechSynthesis.cancel();const vozes= speechSynthesis.getVoices().filter(x=>/^pt/i.test(x.lang));const voz=vozes.find(x=>/pt[-_]BR/i.test(x.lang))||vozes[0]||null;
-const partes=t.match(/[^.!?…]+[.!?…]*/g)||[t];let atraso=0;partes.forEach((parte,idx)=>{const frase=parte.trim();if(!frase)return;const u=new SpeechSynthesisUtterance(frase);u.lang='pt-BR';u.voice=voz;u.pitch=idx===0&&/ho, ho, ho/i.test(frase)?0.72:0.82;u.rate=idx===0&&/ho, ho, ho/i.test(frase)?0.82:0.91;setTimeout(()=>{if(som)speechSynthesis.speak(u)},atraso);atraso+=Math.max(650,frase.length*62)+(/[,;:]/.test(frase)?280:450)})}}
+// Narração real do Noel, sincronizada por cena.
+const faixa=FAIXAS[at];
+if(som && faixa && (t===NOEL[at] || at===0)){
+ narracao.pause(); narracao.currentTime=faixa[0]; limiteNarracao=faixa[1]; narracao.play().catch(()=>{});
+}else{narracao.pause()}}
 function sino(){if(!som)return;try{ac=ac||new(window.AudioContext||window.webkitAudioContext)();[1568,2093,1760].forEach((f,i)=>{const o=ac.createOscillator(),g=ac.createGain(),t=ac.currentTime+i*.09;o.frequency.value=f;g.gain.setValueAtTime(.05,t);g.gain.exponentialRampToValueAtTime(.001,t+.3);o.connect(g).connect(ac.destination);o.start(t);o.stop(t+.3)})}catch(e){}}
 function treno(){sino();const d=document.createElement('div');d.className='treno';d.textContent='🦌✨🦌 🛷🎅';d.style.fontSize='2.8rem';document.body.appendChild(d);setTimeout(()=>d.remove(),1450)}
 const foto=(n,l)=>`<figure class="polaroid fp"><img src="fotos/${n}.jpg" alt="${l}" onerror="this.parentNode.remove()"><figcaption>${l}</figcaption></figure>`;
-$('#mute').onclick=()=>{som=!som;$('#mute').textContent=som?'🔊':'🔇';if(!som&&'speechSynthesis' in window)speechSynthesis.cancel()};
+$('#mute').onclick=()=>{som=!som;$('#mute').textContent=som?'🔊':'🔇';if(!som)narracao.pause()};
 CENAS.forEach(()=>$('#bar').appendChild(document.createElement('i')));
-function ir(n){timers.forEach(clearTimeout);if('speechSynthesis' in window)speechSynthesis.cancel();if(n!==at)treno();timers=[];at=n;c.className='card';c.innerHTML='';CENAS[n]();if(n!==0)fala(NOEL[n]||'');[...$('#bar').children].forEach((b,i)=>b.classList.toggle('on',i<=n));$('#volta').style.visibility=n?'visible':'hidden';scrollTo(0,0)}
+function ir(n){timers.forEach(clearTimeout);narracao.pause();if(n!==at)treno();timers=[];at=n;c.className='card';c.innerHTML='';CENAS[n]();if(n!==0)fala(NOEL[n]||'');[...$('#bar').children].forEach((b,i)=>b.classList.toggle('on',i<=n));$('#volta').style.visibility=n?'visible':'hidden';scrollTo(0,0)}
 $('#volta').onclick=()=>{if(c.querySelector('.op'))qi=0,pontos=0;ir(at-1)};
 setInterval(()=>{if(!document.hidden)cair('❄️')},900);
 ir(0);
