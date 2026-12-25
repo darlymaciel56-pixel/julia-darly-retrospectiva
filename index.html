@@ -1,75 +1,173 @@
 <!doctype html>
-<html lang="pt-BR"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#f8eddf"><title>Julia! — uma retrospectiva nada oficial</title>
-<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;600;700;800;900&family=Kalam:wght@400;700&display=swap" rel="stylesheet">
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#14211d"><title>Julia — retrospectiva não oficial</title>
 <style>
-:root{--paper:#f8eddf;--ink:#252323;--red:#ef6658;--blue:#4268d5;--yellow:#f5c94e;--green:#9ec8a9;--pink:#f1aaa6;--hand:'Kalam',cursive;--mono:'DM Mono',monospace}
-*{box-sizing:border-box}html,body{margin:0;width:100%;height:100%;overflow:hidden;background:var(--paper);color:var(--ink);font-family:'DM Sans',sans-serif}body{background-image:radial-gradient(#33291d12 .7px,transparent .7px);background-size:7px 7px}
-#app{height:100dvh;width:100%;position:relative;overflow:hidden;isolation:isolate}.top{position:absolute;z-index:20;top:0;left:0;right:0;padding:17px 22px;display:flex;align-items:center;justify-content:space-between}.brand{font:700 19px var(--hand)}.brand span{color:var(--red)}.count{font:10px var(--mono);letter-spacing:.1em}.progress{position:absolute;z-index:20;top:53px;left:22px;right:22px;display:flex;gap:5px}.progress i{height:4px;border-radius:4px;background:#25232320;flex:1;overflow:hidden}.progress i b{display:block;height:100%;width:0;background:var(--red);transition:width .35s}
-#stage{position:absolute;inset:0;display:grid;place-items:center;padding:75px 22px 88px}.scene{position:absolute;inset:0;display:grid;place-items:center;padding:75px 22px 88px;opacity:0;pointer-events:none;transform:translateX(5%) scale(.98);transition:opacity .48s ease,transform .65s cubic-bezier(.2,.8,.2,1);overflow:hidden}.scene.active{opacity:1;pointer-events:auto;transform:none}.scene.exit{opacity:0;transform:translateX(-5%) scale(.98)}
-.content{width:min(850px,100%);text-align:center;position:relative;z-index:2}.eyebrow{font:10px var(--mono);letter-spacing:.13em;text-transform:uppercase;margin-bottom:15px;color:#655d56}.headline{font-size:clamp(44px,9vw,94px);line-height:.88;letter-spacing:-.085em;font-weight:900;margin:0}.headline .red{color:var(--red)}.headline .blue{color:var(--blue)}.copy{font-size:clamp(15px,2.1vw,18px);line-height:1.6;max-width:540px;margin:18px auto;color:#514b46}.hand{font:21px var(--hand)}.tiny{font:10px var(--mono);letter-spacing:.1em;color:#756d65}.actions{display:flex;justify-content:center;gap:10px;flex-wrap:wrap;margin-top:23px}.btn{border:2px solid var(--ink);background:var(--yellow);color:var(--ink);font:800 13px 'DM Sans';padding:13px 19px;border-radius:8px;box-shadow:4px 4px 0 var(--ink);cursor:pointer;transition:transform .15s,box-shadow .15s}.btn:hover{transform:translate(2px,2px);box-shadow:2px 2px 0 var(--ink)}.btn.red{background:var(--red);color:white}.btn.blue{background:var(--blue);color:white}.btn.light{background:#fffaf2}
-.art{position:relative;margin:24px auto 10px;width:min(520px,90vw);height:230px}.sticker{position:absolute;background:var(--yellow);border:2px solid var(--ink);padding:8px 12px;font:700 13px var(--hand);box-shadow:3px 3px 0 var(--ink);transform:rotate(-7deg)}
-/* opening */
-.opening{background:var(--paper)}.opening:before{content:"";position:absolute;width:420px;height:420px;border-radius:50%;background:var(--pink);filter:blur(1px);opacity:.55;right:-160px;top:-160px}.opening:after{content:"";position:absolute;width:300px;height:300px;border-radius:50%;background:var(--yellow);opacity:.5;left:-130px;bottom:-140px}
-.big-scribble{font:clamp(22px,4vw,35px) var(--hand);color:var(--red);transform:rotate(-8deg);margin-bottom:12px}.opening .headline{font-size:clamp(62px,14vw,140px)}.underline{display:inline-block;position:relative}.underline:after{content:"";position:absolute;left:0;right:-4px;height:9px;bottom:-4px;background:var(--yellow);z-index:-1;transform:rotate(-2deg)}
-/* chat */
-.phone{width:min(370px,88vw);margin:18px auto;background:#e5ddd2;border:3px solid var(--ink);border-radius:23px;padding:13px;box-shadow:8px 8px 0 var(--ink);transform:rotate(-1deg);text-align:left}.phone-top{text-align:center;font:10px var(--mono);padding:2px 0 12px;border-bottom:1px solid #bdb2a6;color:#665d54}.bubble{padding:10px 13px;border-radius:13px;margin:11px 0;max-width:88%;font-size:13px;line-height:1.35;background:#fffdf8;box-shadow:0 1px 1px #0001;animation:pop .4s both}.bubble:nth-child(2){animation-delay:.12s}.bubble:nth-child(3){animation-delay:.3s}.bubble:nth-child(4){animation-delay:.48s}.bubble.me{margin-left:auto;background:#d5efc8}.bubble small{display:block;text-align:right;font:9px var(--mono);color:#82776e;margin-top:5px}
-@keyframes pop{from{opacity:0;transform:translateY(12px) scale(.94)}to{opacity:1;transform:none}}
-/* 15 days */
-.calendar{display:flex;justify-content:center;gap:6px;flex-wrap:wrap;max-width:420px;margin:26px auto}.day{width:39px;height:42px;border:2px solid var(--ink);background:#fffaf2;border-radius:5px;display:grid;place-items:center;font:13px var(--mono);box-shadow:2px 2px 0 var(--ink);animation:flip .4s both}.day:nth-child(3n){background:var(--yellow)}@keyframes flip{from{transform:rotateY(90deg) scale(.7);opacity:0}to{transform:none;opacity:1}}
-/* qr */
-.qr-wrap{width:190px;height:190px;margin:25px auto;background:#fff;border:8px solid white;box-shadow:7px 7px 0 var(--ink);padding:10px;transform:rotate(4deg);animation:qrfloat 3s ease-in-out infinite}.qr{width:100%;height:100%;display:grid;grid-template-columns:repeat(9,1fr);gap:3px}.qr i{background:transparent}.qr i.on{background:var(--ink)}@keyframes qrfloat{50%{transform:rotate(-3deg) translateY(-8px)}}
-.scan{position:absolute;left:50%;top:0;width:210px;height:2px;background:var(--red);box-shadow:0 0 9px var(--red);transform:translateX(-50%);animation:scan 2.8s ease-in-out infinite alternate}@keyframes scan{to{top:190px}}
-/* chicken */
-.scene.chicken{background:#dce9d5}.chicken-art{height:220px;width:280px;margin:20px auto;position:relative}.chicken-body{position:absolute;width:130px;height:100px;border-radius:52% 48% 45% 55%;background:#fffaf2;border:3px solid var(--ink);left:75px;top:60px;animation:walk 1.2s ease-in-out infinite alternate}.chicken-body:before{content:"";position:absolute;width:45px;height:45px;background:#fffaf2;border:3px solid var(--ink);border-radius:50%;right:-18px;top:-27px}.beak{position:absolute;right:-35px;top:0;border-left:20px solid var(--red);border-top:10px solid transparent;border-bottom:10px solid transparent}.eye{position:absolute;right:0;top:-11px;width:6px;height:6px;border-radius:50%;background:var(--ink)}.leg{position:absolute;bottom:-28px;width:4px;height:30px;background:var(--ink)}.leg.l{left:36px}.leg.r{left:88px}.feather{position:absolute;font-size:27px;animation:feather 2s ease-in-out infinite}.f1{left:18px;top:25px}.f2{right:5px;top:48px;animation-delay:.5s}@keyframes walk{to{transform:translateX(13px) rotate(3deg)}}@keyframes feather{50%{transform:translate(15px,-12px) rotate(25deg)}}
-/* broom */
-.broom{width:270px;height:200px;margin:18px auto;position:relative;animation:fly 3s ease-in-out infinite}.stick{position:absolute;width:12px;height:190px;background:#b97c42;border:2px solid var(--ink);left:128px;top:0;transform:rotate(48deg);border-radius:8px}.brush{position:absolute;width:80px;height:48px;background:var(--yellow);border:3px solid var(--ink);border-radius:7px 7px 28px 28px;left:176px;top:139px;transform:rotate(48deg)}.speed{position:absolute;left:0;top:70px;font:20px var(--hand);color:var(--blue);transform:rotate(-12deg)}@keyframes fly{0%,100%{transform:translate(0,0) rotate(-4deg)}50%{transform:translate(12px,-17px) rotate(5deg)}}
-/* memory cards */
-.tiles{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;max-width:690px;margin:24px auto}.tile{border:2px solid var(--ink);background:#fffaf2;border-radius:9px;min-height:128px;padding:15px 12px;box-shadow:4px 4px 0 var(--ink);text-align:left;cursor:pointer;transition:.2s;position:relative;overflow:hidden}.tile:nth-child(2){background:#f8d3c9}.tile:nth-child(3){background:#d8e4fa}.tile:nth-child(4){background:#e0edda}.tile:nth-child(5){background:#f8e5a9}.tile:nth-child(6){background:#e9dafa}.tile:hover{transform:translateY(-5px) rotate(-1deg)}.tile .emoji{font-size:24px}.tile strong{display:block;font-size:14px;margin-top:6px}.tile p{display:none;font:14px/1.4 var(--hand);margin:9px 0 0}.tile.open p{display:block}.tile.open{transform:scale(1.04);z-index:3}
-.quizbox{max-width:540px;margin:25px auto;padding:20px;background:#fffaf2;border:2px solid var(--ink);box-shadow:6px 6px 0 var(--ink);border-radius:10px}.quizbox .btn{margin:5px}.quiz-result{font:18px var(--hand);min-height:32px;margin:12px 0;color:var(--red)}
-/* transition / ending */
-.soft{background:#f4d0c6}.soft .headline{font-size:clamp(43px,8vw,80px)}.gloss{width:190px;height:75px;margin:25px auto;background:linear-gradient(135deg,#e88f9b,#f7c0c5 40%,#b85c78);border:3px solid var(--ink);border-radius:18px 12px 12px 18px;transform:rotate(-12deg);box-shadow:7px 7px 0 var(--ink);position:relative;animation:gloss 2.6s ease-in-out infinite}.gloss:before{content:"";position:absolute;right:-42px;top:15px;width:45px;height:39px;background:#e5c1a5;border:3px solid var(--ink);border-left:0;border-radius:0 7px 7px 0}.gloss:after{content:"GLOSS";position:absolute;left:44px;top:23px;font:700 13px var(--mono);color:#fff}.kiss{font-size:35px;position:absolute;right:15%;top:20%;animation:kiss 2s infinite}@keyframes kiss{50%{transform:scale(1.25) rotate(12deg)}}
-.letter{max-width:650px;margin:0 auto;background:#fffaf2;color:var(--ink);padding:clamp(22px,4vw,38px);border:2px solid var(--ink);box-shadow:8px 8px 0 var(--ink);text-align:left;position:relative}.letter:after{content:"";position:absolute;inset:8px;border:1px dashed #d4bdb0;pointer-events:none}.letter h2{font-size:clamp(27px,5vw,42px);letter-spacing:-.06em;margin:0 0 15px}.letter p{font-size:14px;line-height:1.7;margin:10px 0}.sign{font:21px var(--hand);color:var(--red);margin-top:15px}.last{background:var(--yellow)}.last:before{content:"";position:absolute;width:340px;height:340px;border:35px solid #fff6;border-radius:50%;right:-100px;bottom:-160px}.last .headline{font-size:clamp(55px,12vw,115px)}.confetti{position:absolute;inset:0;pointer-events:none;overflow:hidden}.confetti i{position:absolute;width:9px;height:18px;background:var(--c);top:-30px;left:var(--x);animation:rain var(--t) linear infinite;animation-delay:var(--d);transform:rotate(var(--r))}@keyframes rain{to{transform:translateY(110vh) rotate(650deg)}}
-
-/* pergunta de 2027 */
-[hidden]{display:none!important}.year-question{max-width:560px;margin:0 auto 20px;padding:24px 18px 18px;background:#fffaf2;border:2px solid var(--ink);box-shadow:6px 6px 0 var(--ink);border-radius:12px;position:relative;z-index:4}.year-question h2{font-size:clamp(25px,5vw,39px);letter-spacing:-.06em;margin:0 0 7px}.year-question p{font:16px var(--hand);margin:0 0 15px}.answer-zone{height:62px;position:relative;display:flex;align-items:center;justify-content:center;gap:14px}.answer-zone .btn{min-width:112px;position:relative;z-index:2}.answer-zone .no-btn{background:#fff;border-style:dashed;box-shadow:3px 3px 0 var(--ink);transition:left .18s ease,top .18s ease,transform .18s ease}.answer-note{height:22px;margin-top:10px!important;font:11px var(--mono)!important;color:#756d65}
-@media(max-width:600px){.year-question{padding:17px 12px;margin-bottom:12px}.year-question p{font-size:14px}.answer-zone{gap:9px}.answer-zone .btn{min-width:100px;padding:11px 13px}}
-.nav{position:absolute;z-index:30;bottom:18px;left:0;right:0;display:flex;justify-content:center;align-items:center;gap:12px}.nav button{border:0;background:transparent;font:11px var(--mono);color:#716960;cursor:pointer;padding:10px}.nav .next{border:2px solid var(--ink);background:var(--red);color:white;border-radius:8px;padding:12px 18px;font:800 12px 'DM Sans';box-shadow:3px 3px 0 var(--ink)}.nav .next:hover{transform:translateY(2px);box-shadow:1px 1px 0 var(--ink)}
-@media(max-width:600px){.scene{padding:76px 18px 75px}.content{max-height:100%;overflow:visible}.headline{font-size:clamp(42px,12vw,68px)}.art{height:190px}.phone{margin:14px auto;padding:10px}.bubble{margin:8px 0;padding:9px 11px;font-size:12px}.tiles{grid-template-columns:repeat(2,1fr);gap:9px;margin:16px auto}.tile{min-height:112px;padding:12px 10px}.tile strong{font-size:13px}.tile p{font-size:13px}.calendar{gap:5px;margin:17px auto}.day{width:32px;height:35px;font-size:11px}.letter p{font-size:12px;line-height:1.55}.letter{padding:20px}.nav{bottom:9px}.copy{margin:12px auto}.qr-wrap{width:150px;height:150px}.scan{width:165px}.chicken-art{transform:scale(.85);margin:0 auto}.broom{transform:scale(.8);margin:0 auto}.gloss{transform:scale(.8) rotate(-12deg);margin:5px auto}}
-@media(max-height:700px){.scene{padding-top:65px;padding-bottom:65px}.art{height:170px;margin:12px auto}.phone{margin:10px auto}.tiles{margin:12px auto}.tile{min-height:105px}.copy{margin:12px auto}.eyebrow{margin-bottom:9px}}
+:root{--bg:#14211d;--bg2:#244137;--card:#fdf6ec;--ink:#2a1f1c;--red:#c8423b;--green:#2f6b52;--gold:#e9b95b;--soft:#f6e7d3;--muted:#88796d}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+html,body{min-height:100%;background:radial-gradient(circle at 50% 0,var(--bg2),var(--bg) 72%) fixed;font-family:system-ui,-apple-system,"Segoe UI",sans-serif;color:var(--ink)}
+body{min-height:100dvh}
+#app{width:min(100%,480px);min-height:100dvh;margin:0 auto;padding:14px 16px calc(20px + env(safe-area-inset-bottom));display:flex;flex-direction:column;position:relative;z-index:1}
+#bar{display:flex;gap:4px;margin:2px 0 15px;flex-shrink:0}
+#bar i{height:4px;flex:1;border-radius:5px;background:#ffffff30;overflow:hidden}
+#bar i.on{background:var(--gold)}
+#screen{display:flex;flex:1;align-items:center;justify-content:center;min-height:0}
+.card{width:100%;background:var(--card);border-radius:24px;padding:clamp(22px,5vw,30px) 21px;box-shadow:0 18px 44px #0006;position:relative;overflow:hidden;animation:cardin .42s cubic-bezier(.2,.8,.2,1) both}
+@keyframes cardin{from{opacity:0;transform:translateY(18px) scale(.985)}to{opacity:1;transform:none}}
+.card>*{animation:rise .45s both}
+.card>*:nth-child(2){animation-delay:.08s}.card>*:nth-child(3){animation-delay:.16s}.card>*:nth-child(4){animation-delay:.24s}.card>*:nth-child(5){animation-delay:.32s}.card>*:nth-child(6){animation-delay:.4s}
+@keyframes rise{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+h1,h2{font-family:Georgia,"Times New Roman",serif;line-height:1.13;margin:0 0 13px;letter-spacing:-.035em}
+h1{font-size:clamp(29px,7vw,38px)}h2{font-size:clamp(24px,6vw,31px)}
+p{font-size:15px;line-height:1.55;margin:0 0 12px}
+.center{text-align:center}.data{font-size:10px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--red);margin-bottom:9px}
+.emoji{font-size:55px;text-align:center;line-height:1.2;margin:7px auto 12px}.note{background:var(--soft);border-radius:14px;padding:12px 14px;font-size:13px;line-height:1.5}
+button{font:inherit;font-weight:750;border:0;border-radius:999px;padding:13px 18px;cursor:pointer;touch-action:manipulation}
+button:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+.next{display:block;background:var(--red);color:#fff;width:100%;margin-top:14px;box-shadow:0 4px 0 #8e2d29;transition:transform .15s,box-shadow .15s}
+.next:active{transform:translateY(3px);box-shadow:0 1px 0 #8e2d29}
+.softbtn{display:block;background:var(--green);color:#fff;width:100%;margin-top:10px}
+.back{border:0;background:transparent;color:#ffffffa8;font-size:12px;font-weight:500;padding:13px;margin:5px auto 0;display:block}
+#back{visibility:hidden}
+.chat{display:flex;flex-direction:column;gap:7px;margin:14px 0}
+.msg{max-width:87%;padding:9px 12px;border-radius:14px;font-size:14px;line-height:1.4;box-shadow:0 1px 2px #0002;animation:pop .32s both}
+.me{align-self:flex-end;background:#d9fdd3;border-bottom-right-radius:4px}
+.her{align-self:flex-start;background:#fff;border-bottom-left-radius:4px}
+.msg small{display:block;text-align:right;font-size:9px;color:#887d72;margin-top:4px}
+.typing{letter-spacing:3px;color:#888}
+@keyframes pop{from{opacity:0;transform:scale(.82) translateY(8px)}to{opacity:1;transform:none}}
+.envelope{display:block;margin:0 auto 10px;background:none;font-size:90px;padding:0;animation:pulse 1.35s infinite}
+@keyframes pulse{50%{transform:scale(1.1) rotate(-5deg)}}
+.stamp{display:inline-block;background:var(--gold);padding:5px 10px;border-radius:5px;font-size:10px;font-weight:900;letter-spacing:.12em;transform:rotate(-4deg);margin:0 auto 12px}
+.predios{display:flex;gap:10px;justify-content:center;margin:18px 0 12px}
+.predios button{font-size:43px;background:#fff;border-radius:15px;padding:12px 13px;box-shadow:0 4px 0 #e5d7c7;transition:transform .2s}
+.predios button:active{transform:scale(.93)}
+#feedback{min-height:52px;text-align:center;font-size:13px;line-height:1.45}
+.sky{height:102px;border-radius:15px;background:linear-gradient(#8fd0ff,#d8f0ff);overflow:hidden;position:relative;margin:13px 0}
+.sky:before{content:"☀️";position:absolute;right:18px;top:9px;font-size:24px}
+.plane{position:absolute;top:35px;left:-25%;font-size:35px;animation:flyby 4.2s linear infinite}
+@keyframes flyby{to{left:110%}}
+.sunscreen{font-size:58px;display:block;margin:5px auto 10px;background:none}
+.sunscreen:active{animation:shake .35s}
+@keyframes shake{25%{transform:rotate(-12deg)}75%{transform:rotate(12deg)}}
+.gloss{width:180px;height:65px;margin:20px auto;background:linear-gradient(135deg,#d77d91,#f7c0c5 48%,#a94e69);border:3px solid var(--ink);border-radius:17px 10px 10px 17px;position:relative;transform:rotate(-8deg);box-shadow:6px 7px 0 #0002;animation:glossfloat 2.4s ease-in-out infinite}
+.gloss:before{content:"";position:absolute;right:-38px;top:12px;width:40px;height:36px;background:#e6c6aa;border:3px solid var(--ink);border-left:0;border-radius:0 7px 7px 0}
+.gloss:after{content:"GLOSS";position:absolute;left:43px;top:21px;color:#fff;font-size:12px;font-weight:900;letter-spacing:2px}
+@keyframes glossfloat{50%{transform:rotate(4deg) translateY(-7px)}}
+.mesa{height:150px;position:relative;display:flex;align-items:center;justify-content:center;margin:8px 0}
+.mouse{font-size:76px;background:none;padding:0;position:absolute;transition:transform .5s}
+.mouse.fora{transform:translate(-120px,-35px) rotate(-35deg)}
+.gorilla{font-size:78px;animation:pop .45s cubic-bezier(.2,1.5,.4,1) both}
+.road{height:76px;border-radius:13px;background:repeating-linear-gradient(90deg,#51565a 0 45px,#62686c 45px 90px);border-bottom:10px solid #c4c4c4;position:relative;margin:16px 0;overflow:hidden}
+.car{position:absolute;left:2%;top:11px;font-size:42px;transition:left 1.5s cubic-bezier(.2,.8,.2,1);transform:scaleX(-1)}
+.certificate{border:3px double var(--green);padding:18px 12px;text-align:center;margin:15px 0;background:#fffdf8;transform:rotate(-1deg)}
+.certificate strong{display:block;font:24px Georgia,serif;color:var(--green);margin:6px 0}
+.battery{font-size:65px;text-align:center;margin:12px 0;transition:transform .25s}
+.quiz-options{display:grid;gap:8px;margin:13px 0}
+.option{width:100%;border:2px solid #eadfd2;background:#fff;border-radius:13px;text-align:left;color:var(--ink);padding:12px 14px;font-size:14px}
+.option.correct{background:var(--green);color:#fff;border-color:var(--green)}
+.option.wrong{background:#f4d8d4;border-color:var(--red);color:#842f2b}
+#quizfeedback{min-height:45px;text-align:center;font-size:13px;line-height:1.4}
+.final{background:#101a2e;color:#fdf6ec;min-height:380px;display:flex;flex-direction:column;justify-content:center}
+.final p{font-family:Georgia,serif;font-size:17px;text-align:center;opacity:0;transform:translateY(10px);transition:opacity 1s,transform 1s}
+.final p.visible{opacity:1;transform:none}
+.final .data{color:var(--gold)}
+.arena{height:150px;position:relative;margin:12px 0 0;display:flex;justify-content:center;align-items:center;gap:20px}
+.arena button{min-width:100px;position:relative;z-index:2}
+#yes{background:var(--green);color:white}
+#no{background:#ddd;color:var(--ink);transition:transform .2s}
+#no:disabled{opacity:.85}
+.loveend{background:linear-gradient(145deg,#fff7eb,#f6e7d3)}
+.fx{position:fixed;top:-35px;pointer-events:none;z-index:10;animation:fall linear forwards}
+@keyframes fall{to{transform:translateY(110vh) rotate(450deg)}}
+.shake{animation:shake .4s}
+@media(max-width:380px){#app{padding-left:12px;padding-right:12px}.card{padding:20px 16px}.predios button{font-size:36px;padding:10px}.msg{font-size:13px}}
+@media(max-height:730px){#app{padding-top:9px}.card{padding-top:19px;padding-bottom:19px}.emoji{font-size:46px;margin:4px auto 8px}.gloss{margin:12px auto}.mesa{height:115px}.final{min-height:320px}}
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{animation-duration:.01ms!important;transition-duration:.01ms!important}}
-</style></head>
-<body><div id="app"><div class="top"><div class="brand">JULIA <span>✳</span> DARLY</div><div class="count" id="count">01 — 09</div></div><div class="progress" id="progress"></div><main id="stage">
-<section class="scene opening active" data-label="começo"><div class="content"><div class="big-scribble">psiu, Julia… fiz uma coisa.</div><h1 class="headline">NÃO É<br>UM <span class="red underline">PRESENTE</span><br>COMUM.</h1><p class="copy">É uma coleção de provas, lembranças e decisões questionáveis que aconteceram entre duas pessoas. Algumas você vai querer esquecer. Eu fiz questão de guardar.</p><div class="sticker" style="left:8%;top:15%">edição limitada</div><div class="sticker" style="right:7%;bottom:13%;background:var(--green);transform:rotate(6deg)">sem valor fiscal</div><div class="actions"><button class="btn red" onclick="go(1)">Tá, me mostra isso. →</button></div></div></section>
-<section class="scene" data-label="crédito"><div class="content"><div class="eyebrow">capítulo 01 · o início de tudo</div><h2 class="headline">UMA PERGUNTA<br><span class="blue">MUITO NORMAL.</span></h2><div class="phone"><div class="phone-top">WhatsApp · conversa recuperada</div><div class="bubble me">Você pode me dar 30 mil de crédito na Marisol?<small>Darly</small></div><div class="bubble">Número errado…<small>Julia</small></div><div class="bubble me">Não sei se tenho essa moral ainda.<small>Darly</small></div><div class="bubble">Consequência das suas próprias atitudes.<small>Julia</small></div></div><p class="hand">E assim começou uma relação baseada em confiança e crédito negado.</p><div class="actions"><button class="btn" onclick="go(2)">Continuar a investigação →</button></div></div></section>
-<section class="scene" data-label="suspense"><div class="content"><div class="eyebrow">capítulo 02 · planejamento questionável</div><h2 class="headline">15 DIAS DE<br><span class="red">SUSPENSE.</span></h2><p class="copy">Em algum momento, um convite misterioso virou uma contagem regressiva. E você percebeu que talvez não devesse ter recebido o aviso com tanta antecedência.</p><div class="calendar" id="calendar"></div><div class="sticker" style="position:relative;display:inline-block;transform:rotate(3deg)">“Não devia ter falado 15 dias antes então.”</div><p class="hand">Marketing de expectativa: 10/10. Gestão de ansiedade: discutível.</p><div class="actions"><button class="btn red" onclick="go(3)">Próxima prova →</button></div></div></section>
-<section class="scene" data-label="qr code"><div class="content"><div class="eyebrow">capítulo 03 · tecnologia de ponta</div><h2 class="headline">DISCRIÇÃO<br><span class="blue">ABSOLUTA.</span></h2><p class="copy">Eu imprimi um QR Code gigantesco para ninguém perceber. Você disse que ficou encantada com tanta dedicação.</p><div class="qr-wrap"><div class="qr" id="qr"></div><div class="scan"></div></div><p class="hand">“100% discreto. Uma das minhas habilidades.”</p><div class="actions"><button class="btn" onclick="go(4)">Tem mais… →</button></div></div></section>
-<section class="scene chicken" data-label="galinha"><div class="content"><div class="eyebrow">capítulo 04 · ocorrência rural</div><h2 class="headline">O CASO DA<br><span class="red">GALINHA.</span></h2><div class="chicken-art"><span class="feather f1">✦</span><span class="feather f2">?</span><div class="chicken-body"><i class="beak"></i><i class="eye"></i><i class="leg l"></i><i class="leg r"></i></div></div><p class="copy">Você achou que tinha atropelado uma galinha enquanto aprendia a dirigir. Seu pai dizia que não. Eu apresentei uma hipótese bastante científica:</p><p class="hand">“Taxa de galinhas na região caindo drasticamente.”</p><div class="actions"><button class="btn red" onclick="go(5)">A perícia continua →</button></div></div></section>
-<section class="scene" data-label="vassoura"><div class="content"><div class="eyebrow">capítulo 05 · mobilidade urbana</div><h2 class="headline">UBER? NÃO.<br><span class="blue">VASSOURA.</span></h2><div class="broom"><div class="speed">fiuuuuu!</div><div class="stick"></div><div class="brush"></div></div><p class="copy">Eu falei do aviãozinho de papel. Você sugeriu voar de vassoura. Até hoje não sei se era uma opção de transporte ou se você estava tentando me dizer alguma coisa.</p><p class="hand">Avaliação do serviço: 5 estrelas. Estacionamento complicado.</p><div class="actions"><button class="btn" onclick="go(6)">Ver outras ocorrências →</button></div></div></section>
-<section class="scene" data-label="arquivo"><div class="content"><div class="eyebrow">capítulo 06 · arquivos que não podem ser apagados</div><h2 class="headline">VOCÊ LEMBRA<br><span class="red">DISSO?</span></h2><p class="copy">Toque nos arquivos. Sim, eu realmente guardei essas coisas.</p><div class="tiles">
-<div class="tile" onclick="this.classList.toggle('open')"><span class="emoji">🧠</span><strong>Psicotécnico</strong><p>Você passou e concluiu que não era louca. Eu disse que talvez estivesse beirando. Parecer técnico impecável.</p></div>
-<div class="tile" onclick="this.classList.toggle('open')"><span class="emoji">✈️</span><strong>Vaquinha do Civic</strong><p>Pedi um Civic como melhor TI da Marisol. Você ofereceu um avião de isopor. A comissão foi econômica.</p></div>
-<div class="tile" onclick="this.classList.toggle('open')"><span class="emoji">🫠</span><strong>Turismo emocional</strong><p>Seu plano: chorar em posição fetal. Minha proposta: pelo menos chorar em outro endereço.</p></div>
-<div class="tile" onclick="this.classList.toggle('open')"><span class="emoji">🧊</span><strong>Betoneira com gelo</strong><p>Quem precisa de geladeira quando existe uma betoneira? A engenharia doméstica agradece.</p></div>
-<div class="tile" onclick="this.classList.toggle('open')"><span class="emoji">🚗</span><strong>Logística afetiva</strong><p>O carro também era útil para ir te ver. Um argumento de venda que eu não esperava usar.</p></div>
-<div class="tile" onclick="this.classList.toggle('open')"><span class="emoji">💄</span><strong>O gloss</strong><p>“Foi bom te ver de novo hoje, tava com saudade do gloss já.” Era só uma desculpa. Você descobriu rápido.</p></div>
-</div><div class="actions"><button class="btn red" onclick="go(7)">Agora, sem brincadeira… →</button></div></div></section>
-<section class="scene soft" data-label="gloss"><div class="content"><div class="eyebrow">um pequeno desvio no roteiro</div><h2 class="headline">ERA SÓ<br>DO <span class="red">GLOSS?</span></h2><div class="gloss"></div><div class="kiss">😘</div><p class="copy">Você perguntou. Eu respondi que era só uma desculpa pra dar uns beijinhos. E que queria mais, inclusive.</p><p class="hand">Acho que essa parte não precisa de perícia.</p><div class="actions"><button class="btn red" onclick="go(8)">Última parte. Prometo. →</button></div></div></section>
-<section class="scene last" data-label="final"><div class="confetti" id="confetti"></div><div class="content"><div class="eyebrow">e agora, uma coisa de verdade</div><div class="year-question" id="year-question"><h2>Uma última pergunta, Julia.</h2><p>Topa continuar me aguentando em 2027?</p><div class="answer-zone" id="answer-zone"><button class="btn red" id="yes-btn" onclick="revealEnding()">SIM, ÓBVIO ♥</button><button class="btn no-btn" id="no-btn" type="button">NÃO.</button></div><p class="answer-note" id="answer-note">Escolha com responsabilidade. Estou observando.</p></div><div id="year-reveal" hidden><div class="letter"><h2>Julia, falando sério.</h2><p>Eu gosto de lembrar desse pedaço do ano porque ele foi ficando cheio de pequenas coisas: a primeira saída, os passeios, os filmes, as conversas sem assunto definido e as brincadeiras que foram virando nossas.</p><p>Gosto de lembrar que você entrou nas minhas conversas sobre aviões, planos e até mudança de apartamento. Que perguntou, acompanhou, deu opinião e também dividiu um pouco dos seus dias comigo. São detalhes simples, mas eu guardo.</p><p>Também teve o gloss que virou desculpa, o presente que você comprou e aquela frase sobre o carro ser útil para ir te ver. Coisas pequenas que, juntas, dizem bastante sem precisar de discurso.</p><p>Não quero transformar isso numa declaração de filme nem colocar um peso em cima do que estamos vivendo. Só queria que você soubesse que foi muito bom te conhecer melhor e ter você por perto nesse pedaço do ano. Eu gosto do que a gente vem construindo, do jeito leve que acontece e da vontade que dá de repetir.</p><p>Tomara que 2027 traga mais momentos assim. E que a próxima temporada tenha menos mistérios, menos gloss desaparecido e, quem sabe, um avião de verdade.</p><div class="sign">Com carinho (e péssima gestão de crédito),<br>Darly ♥</div></div><h2 class="headline" style="margin-top:22px">FELIZ <span class="red">2027,</span><br>JULIA.</h2><p class="hand">Não sei exatamente o que vem depois. Mas confesso que estou curioso para descobrir.</p><p class="tiny">P.S.: continuo aceitando os 30 mil. Ou um Civic. Já aceitei o avião de isopor também.</p><div class="actions"><button class="btn red" onclick="go(0)">Rever tudo ↺</button></div></div></div></section>
-</main><div class="nav"><button id="back" onclick="go(index-1)">← VOLTAR</button><button class="next" id="next" onclick="go(index+1)">CONTINUAR →</button></div></div>
+</style>
+</head>
+<body>
+<main id="app">
+<div id="bar" aria-label="Progresso da retrospectiva"></div>
+<div id="screen"><section class="card" id="card" aria-live="polite"></section></div>
+<button class="back" id="back">← voltar um pouquinho</button>
+</main>
 <script>
-const scenes=[...document.querySelectorAll('.scene')];let index=0,busy=false;
-let noEscapes=0;const noBtn=document.querySelector('#no-btn'),answerZone=document.querySelector('#answer-zone'),answerNote=document.querySelector('#answer-note');
-function dodgeNo(e){if(e.pointerType==='mouse'&&e.type!=='pointerenter')return;if(e.pointerType!=='mouse'&&e.type!=='pointerdown')return;if(noEscapes>=3)return;e.preventDefault();noEscapes++;const positions=[{x:112,y:-13},{x:-105,y:12},{x:68,y:14}];const p=positions[noEscapes-1];noBtn.style.position='absolute';noBtn.style.left='50%';noBtn.style.top='50%';noBtn.style.transform='translate(calc(-50% + '+p.x+'px),calc(-50% + '+p.y+'px))';answerNote.textContent=['Número errado…','Tem certeza mesmo?','Julia, não começa KKKKK'][noEscapes-1];if(noEscapes===3){noBtn.textContent='TÁ BOM, JÁ ENTENDI…';noBtn.style.background='var(--yellow)';}}
-noBtn.addEventListener('pointerenter',e=>{if(e.pointerType==='mouse')dodgeNo(e)});
-noBtn.addEventListener('pointerdown',e=>{if(e.pointerType!=='mouse')dodgeNo(e)});
-noBtn.addEventListener('click',e=>{if(noEscapes<3){e.preventDefault();}else{answerNote.textContent='Eu sabia que você ia tentar. KKKKK';}});
-function revealEnding(){document.querySelector('#year-question').hidden=true;document.querySelector('#year-reveal').hidden=false;document.querySelector('#confetti').classList.add('celebrate');}
-
-function go(n){if(busy||n<0||n>=scenes.length)return;busy=true;const old=scenes[index],next=scenes[n];old.classList.remove('active');old.classList.add('exit');next.classList.remove('exit');next.classList.add('active');index=n;document.querySelector('#count').textContent=String(n+1).padStart(2,'0')+' — '+String(scenes.length).padStart(2,'0');document.querySelector('#progress').innerHTML=scenes.map((_,i)=>'<i><b style="width:'+(i<=n?'100%':'0')+'"></b></i>').join('');document.querySelector('#back').style.visibility=n===0?'hidden':'visible';document.querySelector('#next').style.visibility=n===scenes.length-1?'hidden':'visible';document.querySelector('#next').textContent=n===scenes.length-2?'CHEGANDO… →':'CONTINUAR →';setTimeout(()=>{old.classList.remove('exit');busy=false},650)}
-document.querySelector('#back').style.visibility='hidden';document.querySelector('#progress').innerHTML=scenes.map((_,i)=>'<i><b style="width:'+(i===0?'100%':'0')+'"></b></i>').join('');
-const cal=document.querySelector('#calendar');for(let i=1;i<=15;i++){const d=document.createElement('div');d.className='day';d.textContent=i;d.style.animationDelay=(i*.055)+'s';cal.appendChild(d)}
-const qr=document.querySelector('#qr');const pattern=['111010111','101010101','111010111','000111000','110101011','001010100','111010111','101000101','111010111'];pattern.forEach(row=>[...row].forEach(v=>{const c=document.createElement('i');if(v==='1')c.className='on';qr.appendChild(c)}));
-const conf=document.querySelector('#confetti');for(let i=0;i<34;i++){const p=document.createElement('i');p.style.setProperty('--x',Math.random()*100+'%');p.style.setProperty('--t',(4+Math.random()*5)+'s');p.style.setProperty('--d',(-Math.random()*8)+'s');p.style.setProperty('--r',Math.random()*180+'deg');p.style.setProperty('--c',['#ef6658','#4268d5','#f5c94e','#9ec8a9'][i%4]);conf.appendChild(p)}
-document.addEventListener('keydown',e=>{if(e.key==='ArrowRight'||e.key===' '){e.preventDefault();go(index+1)}if(e.key==='ArrowLeft')go(index-1)});
-let startX=0;document.querySelector('#stage').addEventListener('touchstart',e=>startX=e.touches[0].clientX,{passive:true});document.querySelector('#stage').addEventListener('touchend',e=>{const dx=e.changedTouches[0].clientX-startX;if(Math.abs(dx)>90)go(index+(dx<0?1:-1))},{passive:true});
-</script></body></html>
+const $=s=>document.querySelector(s);
+const card=$('#card'),bar=$('#bar'),back=$('#back');
+let at=0,quizIndex=0,points=0,timers=[],noCount=0,endingUnlocked=false;
+const questions=[
+['O que quase virou vítima na aula de direção?',['Uma galinha','Um cone','A carteira de motorista'],0,'O pai dizia que não aconteceu nada. A perícia segue inconclusiva.'],
+['Qual material a Julia sugeriu para o travesseiro do apartamento?',['Espuma premium','Um saco de arroz','Penas de ganso'],1,'Pelo menos seria útil em algum momento. Engenharia doméstica.'],
+['O psicotécnico provou que…',['Darly é normal','Julia não é louca','Ninguém deveria dirigir'],1,'O laudo foi emitido por ela mesma. Totalmente imparcial.'],
+['Qual foi a recompensa oferecida pela vaquinha do Civic?',['Um Fusca','Um patinete','Um avião de isopor'],2,'A proposta foi recusada? Não. Foi aceita com dignidade.'],
+['“Era só do gloss?” A resposta correta é…',['Era só do gloss','Era desculpa pra beijinhos','Não lembro de gloss nenhum'],1,'Finalmente uma questão sem margem para recurso.']
+];
+const scenes=[
+function(){
+add('<button class="envelope" id="env" aria-label="Abrir carta">💌</button><div class="center"><span class="stamp">DOCUMENTO CONFIDENCIAL</span><h1>Julia, chegou uma coisa pra você.</h1><p>Não é boleto, não é cobrança e não é chamado de TI.</p><p class="note" id="seal">Toca 3 vezes na carta pra romper o lacre.</p></div>');
+let taps=0;$('#env').onclick=()=>{taps++;shake();const lines=['O lacre é resistente. Igual a sua paciência comigo.','Mais uma. Já estamos quase cometendo um crime postal.','Abriu! Agora não adianta fingir que não viu.'];$('#seal').textContent=lines[taps-1];if(taps===3){$('#env').textContent='💝';confetti(['💌','✨'],18);later(()=>go(1),750)}};
+},
+function(){
+add('<div class="data">30 de outubro · 20:14</div><h2>Toda grande história começa com uma proposta comercial.</h2><p>Ou com uma tentativa muito suspeita de conseguir crédito.</p><div class="chat" id="chat"></div><div id="afterchat"></div>');
+conversation([['me','Você pode me dar 30 mil de crédito na Marisol?'],['her','Número errado…'],['me','Não sei se tenho essa moral ainda.'],['her','Consequência das suas próprias atitudes.']],()=>{$('#afterchat').innerHTML='<p class="note">Crédito negado. Conversa iniciada. E ainda teve um convite misterioso com 15 dias de antecedência. Gestão de expectativa impecável.</p><button class="next" id="next">Ver o que aconteceu depois →</button>';$('#next').onclick=()=>go(2)});
+},
+function(){
+add('<div class="data">7 de novembro · primeiro rolê</div><h2>Primeiro encontro. Vinho na mão. Só faltava um detalhe.</h2><p>Me ajuda: qual é o seu prédio?</p><div class="predios" id="buildings"><button aria-label="Prédio da esquerda">🏢</button><button aria-label="Prédio do meio">🏢</button><button aria-label="Prédio da direita">🏢</button></div><div id="feedback"></div>');
+let errors=0;[...document.querySelectorAll('#buildings button')].forEach((b,i)=>b.onclick=()=>{if(i===1){b.textContent='🙋‍♀️';b.classList.add('shake');$('#feedback').innerHTML='<p><b>O do meio, claro. “Do meio kkk”.</b></p><p>Você passou no teste de localização. Eu, por outro lado, precisei de instruções.</p><button class="next" id="next">Próxima lembrança →</button>';$('#next').onclick=()=>go(3)}else{errors++;b.textContent='❌';shake();$('#feedback').textContent=errors===1?'Não, Julia. Esse é o prédio errado. Eu ia ficar lá acenando igual um idiota.':'ERROU DE NOVO KKKKK. O prédio do meio. DO MEIO.'}});
+},
+function(){
+add('<div class="data">14 de novembro · aeroclube</div><h2>Prometi aviões. Entreguei um pequeno problema dermatológico.</h2><div class="sky"><span class="plane">✈️</span></div><p id="sunline">O passeio foi legal. O sol também estava bastante interessado na gente.</p><button class="sunscreen" id="sun" aria-label="Tentar passar protetor">🧴</button><div id="feedback" class="center note">Tentar usar o protetor solar. Uma ideia revolucionária.</div>');
+let n=0;$('#sun').onclick=()=>{n++;shake();const lines=['Pfff… saiu só ar.','Pfff… o protetor não veio preparado para essa missão.','Pfff… tarde demais. O sol já venceu.'];$('#feedback').textContent=lines[n-1];if(n===3){$('#sun').textContent='🦐';$('#sunline').innerHTML='<b>Resultado:</b> queimaduras. Você disse que achou o passeio legal. Só não a parte de se queimar. KKKKK.';$('#feedback').innerHTML='Meu pedido oficial de desculpas à sua pele.<br><button class="next" id="next">Continuar →</button>';$('#next').onclick=()=>go(4)}};
+},
+function(){
+add('<div class="data">29 de novembro · investigação do gloss</div><h2>Uma pergunta que mudou o rumo da perícia.</h2><div class="gloss"></div><div class="chat"><div class="msg me">Foi bom te ver de novo hoje, tava com saudade do gloss já kkkkk</div><div class="msg her">Era só do gloss?</div><div class="msg me">Só desculpa pra dar uns beijinhos. Queria mais inclusive.</div></div><button class="softbtn" id="try">Experimentar o gloss 💄</button><div id="feedback" class="center"></div>');
+$('#try').onclick=()=>{confetti(['💋','✨','💗'],24);$('#try').remove();$('#feedback').innerHTML='<div class="emoji">🥵</div><p><b>ARDEU.</b> Mas aparentemente a experiência foi aprovada.</p><p class="note">Julgue meus métodos, mas não julgue meus resultados.</p><button class="next" id="next">Próxima prova →</button>';$('#next').onclick=()=>go(5)};
+},
+function(){
+add('<div class="data">Arquivo secreto · não abrir no trabalho</div><h2>Um dia normal. Fui usar meu mouse.</h2><p class="center">Você sabe o que acontece quando alguém manda levantar o mouse?</p><div class="mesa"><div id="surprise"></div><button class="mouse" id="mouse" aria-label="Levantar o mouse">🖱️</button></div><p class="center" id="feedback">Toca no mouse. Vai por mim.</p>');
+$('#mouse').onclick=()=>{$('#mouse').classList.add('fora');$('#surprise').innerHTML='<div class="gorilla">🦍</div>';$('#feedback').innerHTML='<b>OLHA O GORILA.</b><br>Não tenho explicação. Só achei importante preservar esse patrimônio cultural.';confetti(['🦍','😂'],15);later(()=>{const b=document.createElement('button');b.className='next';b.textContent='Guardar essa prova →';b.onclick=()=>go(6);card.appendChild(b)},650)};
+},
+function(){
+add('<div class="data">11 de novembro · laudo oficial</div><h2>Finalmente uma comprovação científica.</h2><p>Você passou no psicotécnico e anunciou uma conclusão importante:</p><div class="certificate"><div class="emoji">🧠</div><div class="data">CERTIFICADO DE SANIDADE</div><strong>JULIA NÃO É LOUCA</strong><p>Emitido pela própria interessada, com validade indeterminada e contestação não aceita.</p><span class="stamp">APROVADA</span></div><p class="center">Eu disse que talvez estivesse perto. Quase lá. KKKKK.</p><button class="next" id="next">Próxima ocorrência →</button>');$('#next').onclick=()=>go(7);
+},
+function(){
+add('<div class="data">10 de dezembro · dia da prova</div><h2>O grande dia da carteira de motorista.</h2><div class="road"><span class="car" id="car">🚗</span></div><button class="softbtn" id="start">Dar a partida</button><div id="feedback" class="center"></div>');
+$('#start').onclick=()=>{$('#start').remove();$('#car').style.left='78%';later(()=>{$('#feedback').innerHTML='<div class="emoji">😱</div><b>TÁ QUERENDO SUBIR NA CALÇADA?!</b>';shake()},1500);later(()=>{$('#feedback').innerHTML='<div class="emoji">🌷</div><b>PASSOU!</b><p>Eu nunca duvidei. E as flores chegaram para comemorar. Você gostou delas — missão cumprida.</p><button class="next" id="next">Guardar esse momento →</button>';confetti(['🌷','🎉','🚗'],35);$('#next').onclick=()=>go(8)},3400)};
+},
+function(){
+add('<div class="data">24 de dezembro · boletim do sono</div><h2>Status atual da Julia.</h2><div class="battery" id="battery">🔋</div><p class="center">“Não vejo a hora de dormir.”</p><p class="note center">Aí sua mãe acordou vocês às 3h. Nem deu tempo de dormir direito. A saga continua.</p><button class="softbtn" id="wake">Tentar recuperar a bateria</button><div id="feedback" class="center"></div>');
+let n=0;$('#wake').onclick=()=>{n++;$('#battery').textContent=n===1?'🪫':'😴';$('#feedback').textContent=n===1?'Carregando… não interrompa o descanso.':'Desisto. A bateria social entrou em modo avião.';if(n===2){$('#wake').textContent='Aceitar a derrota';$('#wake').onclick=()=>go(9)}};
+},
+function(){
+renderQuiz();
+},
+function(){
+add('<div class="center"><div class="emoji">'+(points>=4?'🏆':'🫣')+'</div><div class="data">Resultado do teste de convivência</div><h2>'+points+' de 5 acertos.</h2><p>'+(points===5?'Perfeito. Você prestou atenção mesmo. Tô até emocionado.':points>=3?'Aprovada. Ainda bem que o psicotécnico já estava resolvido.':'Reprovada. Mas pode recorrer diretamente ao professor aqui.')+'</p><p class="note">A nota não altera o resultado: você continua sendo a principal responsável por metade das minhas piadas internas.</p><button class="next" id="next">Apagar as luzes. Agora é sério. →</button></div>');$('#next').onclick=()=>go(11);
+},
+function(){
+card.classList.add('final');const lines=['Teve muita piada até aqui.','Mas teve uma noite em que você me mandou:','<b>“Avisa quando você chegar. Pode ser que eu já tenha dormido kkk”</b>','Parece pouca coisa.','Só que eu gostei de saber que tinha alguém esperando meu aviso de chegada.','Esse fim de ano também veio cheio de mudanças, planos, correria e novidades.','E, no meio disso tudo, foi muito bom ter você por perto. 🤍'];lines.forEach((line,i)=>{const p=document.createElement('p');p.innerHTML=line;card.appendChild(p);later(()=>p.classList.add('visible'),500+i*1500)});later(()=>{const b=document.createElement('button');b.className='next';b.textContent='Só mais uma coisa…';b.onclick=()=>go(12);card.appendChild(b)},500+lines.length*1500);
+},
+function(){
+add('<div class="center"><div class="emoji">🍷</div><div class="data">Proposta para o próximo capítulo</div><h2>Topa continuar me aguentando em 2027?</h2><p>Inclui mais rolês, mais conversas, mais risadas e novas histórias que provavelmente vão parar em outra retrospectiva.</p><div class="arena" id="arena"><button id="yes">SIM ♥</button><button id="no">NÃO</button></div><p id="nohint" class="note center">Escolha com responsabilidade. Estou observando.</p></div>');
+noCount=0;const no=$('#no'),zone=$('#arena'),hint=$('#nohint');const lines=['Número errado…','Tem certeza?','Olha o gorila 🦍','Tá, sim então'];function runAway(e){if(noCount>=4)return;e.preventDefault();e.stopPropagation();noCount++;no.textContent=lines[noCount-1];const spots=[[-72,34],[72,-28],[-45,-38],[0,0]];no.style.transform='translate('+spots[noCount-1][0]+'px,'+spots[noCount-1][1]+'px)';hint.textContent=lines[noCount-1];if(noCount===4){no.style.background='var(--gold)';no.disabled=true;later(()=>{no.disabled=false;no.style.transform='none';hint.textContent='Pronto. O botão também já aceitou o destino.'},650)}}
+no.addEventListener('pointerenter',e=>{if(e.pointerType==='mouse')runAway(e)});no.addEventListener('pointerdown',e=>{if(e.pointerType!=='mouse')runAway(e)});no.addEventListener('click',e=>{if(noCount<4){e.preventDefault();runAway(e)}else go(13)});
+$('#yes').onclick=()=>go(13);
+},
+function(){
+confetti(['🤍','❤️','✨','🥂','💋'],65);card.classList.add('loveend');add('<div class="center"><div class="data">Dessa vez não foi número errado.</div><div class="emoji">🥂✨</div><h1>Feliz 2027, Julia!</h1><p>Que tenha descanso de verdade, dias leves, comida boa, menos estresse e muitos motivos pra rir.</p><p>Obrigado por ter feito parte desse pedaço do meu ano — inclusive das partes em que eu claramente não tinha um plano muito bom.</p><p>Tomara que venham mais passeios, filmes, conversas e momentos que virem piada interna.</p><p><b>Um beijo (com gloss),<br>Maciel 😘</b></p><p class="note">P.S.: continuo aceitando os 30 mil. Ou um Civic. Já aceitei o avião de isopor também.</p></div><button class="next" id="again">Ver de novo ↺</button>');$('#again').onclick=()=>{quizIndex=0;points=0;go(0)};
+}
+];
+function add(html){card.insertAdjacentHTML('beforeend',html)}
+function later(fn,ms){const id=setTimeout(fn,ms);timers.push(id);return id}
+function shake(){card.classList.remove('shake');void card.offsetWidth;card.classList.add('shake')}
+function confetti(items,count){for(let i=0;i<count;i++){later(()=>{const s=document.createElement('span');s.className='fx';s.textContent=items[i%items.length];s.style.left=Math.random()*95+'vw';s.style.fontSize=(12+Math.random()*20)+'px';s.style.animationDuration=(2.8+Math.random()*3.8)+'s';document.body.appendChild(s);setTimeout(()=>s.remove(),6800)},i*35)}}
+function conversation(messages,done){const chat=$('#chat');let delay=250;messages.forEach((m,i)=>{later(()=>{const el=document.createElement('div');el.className='msg '+(m[0]==='me'?'me':'her');el.textContent=m[1];chat.appendChild(el)},delay);delay+=570});later(done,delay+180)}
+function renderQuiz(){const q=questions[quizIndex];add('<div class="data">Quiz · pergunta '+(quizIndex+1)+' de '+questions.length+'</div><h2>'+q[0]+'</h2><div class="quiz-options" id="options"></div><div id="quizfeedback"></div>');const opts=$('#options');q[1].forEach((label,i)=>{const b=document.createElement('button');b.className='option';b.textContent=label;b.onclick=()=>{if(opts.dataset.done)return;opts.dataset.done='1';[...opts.children].forEach((x,j)=>{x.disabled=true;if(j===q[2])x.classList.add('correct')});if(i===q[2]){points++;confetti(['✨'],12)}else b.classList.add('wrong');$('#quizfeedback').textContent=(i===q[2]?'Acertou! ':'Errou feio. ')+q[4];const next=document.createElement('button');next.className='next';next.textContent=quizIndex===questions.length-1?'Ver resultado':'Próxima pergunta →';next.onclick=()=>{quizIndex++;go(quizIndex===questions.length?10:9)};card.appendChild(next)};opts.appendChild(b)})}
+function go(n){if(n<0||n>=scenes.length)return;timers.forEach(clearTimeout);timers=[];at=n;card.className='card';card.innerHTML='';scenes[n]();[...bar.children].forEach((b,i)=>b.classList.toggle('on',i<=n));back.style.visibility=n?'visible':'hidden';window.scrollTo(0,0)}
+scenes.forEach(()=>bar.appendChild(document.createElement('i')));
+back.onclick=()=>{if(at===10){quizIndex=0;points=0}go(at-1)};
+go(0);
+</script>
+</body></html>
