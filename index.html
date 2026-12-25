@@ -207,7 +207,7 @@ const Q=[
 ['Qual item a Julinha questionou na lista de compras da casa?',['O chuveiro','O garfo','A cama'],1,'“Acho que ninguém precisa de garfo.” Auditoria aprovada.','Ela não estava contra a casa. Só contra o garfo.']
 ];
 
-const CENAS=[const CENAS=[
+const CENAS=[
 ()=>{add('<div class="rena-abertura" aria-label="Rena e trenó do Papai Noel">🦌✨🦌 🛷🎅</div><button class="env" id="env" aria-label="Romper o lacre">💌</button><h1 class="centro">Julinha, chegou uma coisa pra você</h1><p class="centro">Não é boleto, não é cobrança e não é chamado de TI.</p><p class="nota centro" id="t">Toca 3 vezes na carta pra romper o lacre</p>');
 let n=0,abriuOuvido=false;$('#env').onclick=()=>{treme();n++;if(!abriuOuvido){abriuOuvido=true;treno();fala('Ho, ho, ho! A rena já passou. Se sentiu uma luz forte, não se assuste: é só a careca dele refletindo o trenó. Agora sim, vamos abrir isso.');$('#t').textContent='O Noel chegou. Agora rompe o lacre, sem dó.';return}if(n===1)$('#t').textContent='Mais forte, moça que passou no psicotécnico';if(n===2)$('#t').textContent='Quase…';if(n===3){$('#env').textContent='💝';chuva(['💌','✨'],24);$('#t').textContent='Abriu!';depois(900,()=>ir(1))}}},
 
