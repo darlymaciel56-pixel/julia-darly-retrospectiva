@@ -141,8 +141,13 @@ next('Última coisa, prometo');
 ()=>{
 say('Pronto. Eu já falei demais. Deixo o resto com vocês. Feliz Natal, Julinha.');
 card.classList.add('final');
-card.innerHTML='<div class="center"><div class="emoji">🎄✨</div><h1>Feliz Natal, Julinha!</h1><p>Que você consiga descansar de verdade, rir bastante, ter menos gente te estressando e um 2027 cheio de coisa boa.</p><p>Obrigado pelas conversas, pelas risadas e por entrar nas minhas ideias — inclusive nas que envolvem QR Codes duvidosos.</p><p>Quando chegar, avisa. Pode ser que eu já tenha dormido. 😴</p><p><b>Um beijo,<br>Maciel.</b></p></div><button class="primary" id="replay">Rever tudo</button>';
+card.innerHTML='<div class="center"><div class="emoji">🎄✨</div><h1>Feliz Natal, Julinha!</h1><p>Que você consiga descansar de verdade, rir bastante, ter menos gente te estressando e um 2027 cheio de coisa boa.</p><p>Obrigado pelas conversas, pelas risadas e por entrar nas minhas ideias — inclusive nas que envolvem QR Codes duvidosos.</p><p>Quando chegar, avisa. Pode ser que eu já tenha dormido. 😴</p><p><b>Um beijo,<br>Maciel.</b></p></div><div class="note center"><b>Uma última pergunta:</b><br>Você topa continuar me aguentando em 2027?</div><div id="arena"><button id="yes">Sim, claro</button><button id="no">Não</button></div><p class="progress-note" id="answer"></p><button class="primary" id="replay">Rever tudo</button>';
 document.getElementById('replay').onclick=()=>{score=0;quizIndex=0;go(0);say('Ho, ho, ho… De novo? Tá bom. Mas dessa vez eu vou cobrar hora extra.')};
+document.getElementById('yes').onclick=()=>{document.getElementById('answer').textContent='Pronto. O Noel registrou. Não aceitamos devoluções. 🤝';burst()};
+const no=document.getElementById('no');let escapes=0;
+const escapeNo=e=>{if(escapes>=4)return;e.preventDefault();const moves=[['Número errado…',-65,18],['Consequência das suas próprias atitudes.',65,40],['Acho que não precisa.',-55,-28],['Tá bom, eu entendi.',45,-25]];const m=moves[escapes++];no.textContent=m[0];no.style.transform='translate('+m[1]+'px,'+m[2]+'px)';if(escapes===4)no.textContent='Tá bom, tá bom'};
+no.addEventListener('pointerenter',escapeNo);no.addEventListener('pointerdown',escapeNo);
+no.onclick=()=>{if(escapes>=4)document.getElementById('answer').textContent='Resposta recebida. O Noel vai fingir que não viu. 😌'};
 burst();
 },
 ];
